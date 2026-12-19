@@ -1,0 +1,177 @@
+{
+ "updated": "2026-12-19T07:41:53.879Z",
+ "games": [
+  {
+   "game": "Diablo IV",
+   "items": [
+    {
+     "title": "Brave the midwinter blight",
+     "date": null,
+     "url": "https://news.blizzard.com/en-us/article/24322563/brave-the-midwinter-blight",
+     "bonus": false
+    },
+    {
+     "title": "Diablo iv patch notes",
+     "date": null,
+     "url": "https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes",
+     "bonus": false
+    },
+    {
+     "title": "Advance the war against death in season of tyraels gambit",
+     "date": null,
+     "url": "https://news.blizzard.com/en-us/article/24316979/advance-the-war-against-death-in-season-of-tyraels-gambit",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Hunt: Showdown 1896",
+   "items": [
+    {
+     "title": "2.10.1.1 hotfix",
+     "date": "2026-12-17T12:15:12.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729127",
+     "bonus": false
+    },
+    {
+     "title": "2.10.1 Patch Notes",
+     "date": "2026-12-15T11:43:45.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137133194",
+     "bonus": false
+    },
+    {
+     "title": "DLC Pearl of the Bayou is out now",
+     "date": "2026-12-09T15:37:17.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137110891",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Fortnite",
+   "items": [
+    {
+     "title": "Double XP and Infinite Hours",
+     "date": null,
+     "url": "https://www.fortnite.com/news",
+     "bonus": true
+    },
+    {
+     "title": "A New Era Begins Now",
+     "date": null,
+     "url": "https://www.fortnite.com/news",
+     "bonus": false
+    },
+    {
+     "title": "Win to Become an Infinite",
+     "date": null,
+     "url": "https://www.fortnite.com/news",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Counter-Strike 2",
+   "items": [
+    {
+     "title": "Counter-Strike 2 Update",
+     "date": "2026-12-16T23:09:53.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726828",
+     "bonus": false
+    },
+    {
+     "title": "FURIA, Champions of Singapore",
+     "date": "2026-12-16T23:09:34.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463726825",
+     "bonus": false
+    },
+    {
+     "title": "The PGL Singapore Major Grand Finals",
+     "date": "2026-12-12T19:02:20.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137123967",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "ARC Raiders",
+   "items": [
+    {
+     "title": "Store Update 2.10.0",
+     "date": "2026-12-15T10:03:28.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137132783",
+     "bonus": false
+    },
+    {
+     "title": "Live Update 2.9.0",
+     "date": "2026-12-08T10:01:52.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567590646",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Valorant",
+   "items": [
+    {
+     "title": "Closing Out the 2026 VCT Season: Our Community, Our Growth, Our Future",
+     "date": "2026-12-18T16:00:00.000Z",
+     "url": "https://valorantesports.com/en-us/news/closing-out-the-2026-vct-season-our-community-our-growth-our-future",
+     "bonus": false
+    },
+    {
+     "title": "GG WP: Happy Holidays from the VALORANT Dev Team!",
+     "date": "2026-12-16T16:00:00.000Z",
+     "url": "https://playvalorant.com/en-us/news/dev/gg-wp-happy-holidays-from-the-valorant-dev-team",
+     "bonus": false
+    },
+    {
+     "title": "The Give Back Bundle’s Impact",
+     "date": "2026-12-15T21:00:00.000Z",
+     "url": "https://playvalorant.com/en-us/news/announcements/vote-for-a-cause-with-the-give-back-bundle",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "League of Legends",
+   "items": [
+    {
+     "title": "/dev: Ranked Rush",
+     "date": "2026-12-18T16:00:00.000Z",
+     "url": "https://www.leagueoflegends.com/en-us/news/dev/dev-ranked-rush",
+     "bonus": false
+    },
+    {
+     "title": "Your League 2026 Year-in-Review is Here",
+     "date": "2026-12-17T18:15:00.000Z",
+     "url": "https://yearin.lol/",
+     "bonus": false
+    },
+    {
+     "title": "Rally Cry x NACL",
+     "date": "2026-12-15T18:00:00.000Z",
+     "url": "https://lolesports.com/en-us/news/rally-cry-x-nacl",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Call of Duty",
+   "items": [
+    {
+     "title": "CALL OF DUTY®: MODERN WARFARE® 4 - Free Trial",
+     "date": "2026-12-18T17:00:36.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463738098",
+     "bonus": false
+    },
+    {
+     "title": "Activision Winter Sale 2026",
+     "date": "2026-12-17T22:43:53.000Z",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463734131",
+     "bonus": false
+    }
+   ]
+  }
+ ]
+}

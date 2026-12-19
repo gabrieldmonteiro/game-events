@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Eventos ativos nos jogos</title>
-<meta name="claude:search" content="Lista em português dos principais jogos online com bônus ativos, como 2x XP, e eventos especiais, com multiplicador, prazo e link da fonte. Mostra o que está ativo agora e o que vem a seguir, conforme o relógio do visitante. Calendário ou rastreador de double XP.">
+<meta name="claude:search" content="Lista em português dos principais jogos online com bônus ativos, como 2x XP, e eventos especiais, com multiplicador, prazo e link da fonte, além de notícias recentes por jogo. Mostra o que está ativo agora e o que vem a seguir, conforme o relógio do visitante. Calendário ou rastreador de double XP.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:#f3f5ef;--ink:#162019;--soft:#536057;--line:#cbd3c8;--hot:#0b6b3a}
@@ -29,6 +29,8 @@ a{color:var(--hot);text-underline-offset:3px}
 a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:480px){li:not(.special){grid-template-columns:64px minmax(0,1fr)}.mult{font-size:1.4rem}}
+.news p{margin-top:6px}
+.tag{font-weight:700;color:var(--hot)}
 </style>
 </head>
 <body>
@@ -41,14 +43,17 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
 <ul id="special"></ul>
 <h2>Em breve</h2>
 <ul id="soon"></ul>
-<footer class="soft">Lista pesquisada em 19/12/2026. Eventos mudam de seção e somem sozinhos pela data, mas eventos novos precisam ser adicionados à lista. Confirme no jogo antes de contar com o bônus.</footer>
+<h2>Novidades recentes</h2>
+<p class="soft" id="news-info">Carregando novidades…</p>
+<ul id="news"></ul>
+<footer class="soft">Lista pesquisada em 19/12/2026. Eventos mudam de seção e somem sozinhos pela data, mas eventos novos precisam ser adicionados à lista. As novidades são buscadas automaticamente uma vez por dia. Confirme no jogo antes de contar com o bônus.</footer>
 </main>
 <script>
 // Para adicionar um evento, copie uma linha. Datas com Z são UTC; sem Z, horário local do visitante.
 // special: evento sem multiplicador; nos demais, use mult (ex.: "2x").
 // dateOnly: a fonte não informa horário, então só o dia é exibido.
 const EVENTS = [
-  {game:"Fortnite", mult:"2x", bonus:"XP por ações na partida: Battle Royale, First-Person e Reload", start:"2026-12-19T14:00:00Z", end:"2026-12-20T14:00:00Z", hideEnd:true, note:"Evento de um dia; horário de término não confirmado.", url:"https://www.theclick.gg/fortnite-winterfest-xp/"},
+  {game:"Fortnite", mult:"2x", bonus:"XP por ações na partida: Battle Royale, First-Person e Reload", start:"2026-12-19T14:00:00Z", end:"2026-12-20T14:00:00Z", url:"https://www.theclick.gg/fortnite-winterfest-xp/"},
   {game:"Phasmophobia", mult:"2x", bonus:"XP no fim de semana do Winter's Jest", start:"2026-12-18T00:00:00", end:"2026-12-20T23:59:59", dateOnly:true, note:"Outra fonte cita término em 21/12.", url:"https://insider-gaming.com/phasmophobia-double-xp-weekends-start-december-11/"},
   {game:"Star Trek Online (PC)", mult:"2x", bonus:"Pontos de habilidade e expertise", start:"2026-12-18T16:00:00Z", end:"2026-12-22T20:00:00Z", url:"https://www.playstartrekonline.com/en/news/article/11584565"},
   {game:"GTA Online", mult:"até 5x", bonus:"GTA$ e RP: 5x em entregas de pizza, 3x em Snowball Deathmatch, 2x em venda de cocaína", start:"2026-12-17T00:00:00", end:"2026-12-22T23:59:59", dateOnly:true, note:"Algumas fontes citam término em 23/12.", url:"https://www.theclick.gg/gta-online-weekly-update-december-17/"},
@@ -64,8 +69,15 @@ const EVENTS = [
   {"game":"World of Warcraft","special":true,"bonus":"Feast of Winter Veil: presentes a partir de 25/12","start":"2026-12-15T00:00:00","end":"2027-01-02T23:59:59","dateOnly":true,"note":"Termina durante o dia 02/01.","url":"https://parseacademy.com/events/winter-veil"},
   {"game":"Final Fantasy XIV","special":true,"bonus":"Starlight Celebration: montaria de trenó","start":"2026-12-17T08:00:00Z","end":"2026-12-31T14:59:00Z","url":"https://thebigmmorpglist.com/mmo-news/article/ffxiv-starlight-celebration-2026-dates-rewards/"},
   {"game":"EA Sports FC 27","special":true,"bonus":"Winter Wildcards","start":"2026-12-18T00:00:00","end":"2027-01-01T23:59:59","dateOnly":true,"url":"https://gamertagmythras.com/blog/gaming-events/holiday-in-game-events-2026"},
-  {"game":"Dead by Daylight","mult":"2x","bonus":"Bloodpoints de ações do evento Bone Chill, com a oferenda Mistle Toes","start":"2026-12-08T00:00:00","end":"2027-01-05T23:59:59","dateOnly":true,"url":"https://www.theclick.gg/dead-by-daylight-bone-chill-2026/"}
+  {"game":"Dead by Daylight","mult":"2x","bonus":"Bloodpoints de ações do evento Bone Chill, com a oferenda Mistle Toes","start":"2026-12-08T00:00:00","end":"2027-01-05T23:59:59","dateOnly":true,"url":"https://www.theclick.gg/dead-by-daylight-bone-chill-2026/"},
+  {"game":"Diablo IV","special":true,"bonus":"Midwinter Blight","start":"2026-12-22T18:00:00Z","end":"2027-01-05T18:00:00Z","url":"https://news.blizzard.com/en-us/article/24322563/brave-the-midwinter-blight"},
+  {"game":"Hunt: Showdown 1896","special":true,"bonus":"Carrion's Call, com o evento comunitário Winter's Gift","start":"2026-12-08T00:00:00","end":"2027-01-31T23:59:59","dateOnly":true,"hideEnd":true,"note":"Término não divulgado.","url":"https://store.steampowered.com/news/app/594650/view/685272339021038130"},
+  {"game":"ARC Raiders","special":true,"bonus":"Calendário diário do Cassio: um cosmético por dia","start":"2026-12-14T00:00:00","end":"2026-12-25T23:59:59","dateOnly":true,"url":"https://happygamer.com/arc-raiders-daily-envoy-calendar-cassio-196834/"},
+  {"game":"Valorant","special":true,"bonus":"Night Market: skins com desconto","start":"2026-12-10T00:00:00","end":"2026-12-28T23:59:59","dateOnly":true,"url":"https://tracker.gg/valorant/articles/valorant-night-market-december-2026-everything-we-know"},
+  {"game":"League of Legends","special":true,"bonus":"League Classic Pass: Act II (passe gratuito)","start":"2026-10-20T00:00:00","end":"2027-01-04T23:59:59","dateOnly":true,"url":"https://www.nerfplz.com/lol-calendar/"}
 ];
+// Jogos que aparecem primeiro em cada seção.
+const MAIN = ["Diablo IV", "Hunt: Showdown 1896", "Fortnite", "Counter-Strike 2", "ARC Raiders", "Valorant", "League of Legends", "Call of Duty: MW4 e Warzone"];
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -80,7 +92,7 @@ const fmt = (iso, dateOnly) => new Date(iso).toLocaleString("pt-BR", dateOnly
 function row(e, active) {
   const li = el("li"), body = el("div");
   let when = active ? "Até " + fmt(e.end, e.dateOnly) : "De " + fmt(e.start, e.dateOnly) + " até " + fmt(e.end, e.dateOnly);
-  if (e.hideEnd) when = (active ? "Começou em " : "Começa em ") + fmt(e.start);
+  if (e.hideEnd) when = (active ? "Começou em " : "Começa em ") + fmt(e.start, e.dateOnly);
   body.append(el("h3", "", e.game), el("p", "", e.bonus), el("p", "when", when));
   const src = el("p", "soft", e.note ? e.note + " " : "");
   const a = el("a", "", "Ver fonte");
@@ -94,7 +106,7 @@ function row(e, active) {
 }
 function render() {
   const t = Date.now(), s = e => +new Date(e.start), f = e => +new Date(e.end);
-  const now = EVENTS.filter(e => s(e) <= t && t <= f(e)).sort((a, b) => f(a) - f(b));
+  const now = EVENTS.filter(e => s(e) <= t && t <= f(e)).sort((a, b) => MAIN.includes(b.game) - MAIN.includes(a.game) || f(a) - f(b));
   const soon = EVENTS.filter(e => s(e) > t).sort((a, b) => s(a) - s(b));
   const fill = (id, list, active, empty) => document.getElementById(id).replaceChildren(
     ...(list.length ? list.map(e => row(e, active)) : [el("p", "soft", empty)]));
@@ -106,6 +118,36 @@ function render() {
 }
 render();
 setInterval(render, 60000);
+
+async function loadNews() {
+  const info = document.getElementById("news-info");
+  try {
+    const r = await fetch("news.json", {cache: "no-cache"});
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    document.getElementById("news").replaceChildren(...data.games.map(g => {
+      const li = el("li", "special news"), body = el("div");
+      body.append(el("h3", "", g.game));
+      if (!g.items.length) body.append(el("p", "soft", "Nenhuma novidade nos últimos 14 dias."));
+      for (const n of g.items) {
+        const p = el("p"), a = el("a", "", n.title);
+        if (/^https?:/.test(n.url)) a.href = n.url;
+        a.target = "_blank"; a.rel = "noopener";
+        if (n.bonus) p.append(el("span", "tag", "Cita 2x XP: "));
+        p.append(a);
+        if (n.date) p.append(el("span", "soft", " " + fmt(n.date, true)));
+        body.append(p);
+      }
+      if (g.stale) body.append(el("p", "soft", "Fonte indisponível na última busca."));
+      li.append(body);
+      return li;
+    }));
+    info.textContent = "Notícias dos canais de cada jogo, buscadas em " + fmt(data.updated) + ". Confira as datas na notícia.";
+  } catch {
+    info.textContent = "Não foi possível carregar as novidades agora.";
+  }
+}
+loadNews();
 </script>
 </body>
 </html>
