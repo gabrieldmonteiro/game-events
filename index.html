@@ -56,6 +56,14 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
 summary{cursor:pointer;padding:4px 0;font-weight:600}
 summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 @media(max-width:600px){.day{min-height:56px;align-items:center;padding:4px 2px}.today .num{align-self:center}.chip,.more .long{display:none}.more .short{display:inline}.cal-head{flex-wrap:wrap}.cal-head h2{width:100%}#cal-month{margin-right:auto}}
+#cal-day{max-height:640px;overflow-y:auto}
+.letters{display:flex;flex-wrap:wrap;gap:4px;position:sticky;top:0;background:var(--bg);padding:12px 0;margin-top:28px;border-bottom:1px solid var(--line);z-index:1}
+.letters button{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;min-width:34px;height:34px;padding:0 8px;cursor:pointer}
+.letters button:hover:enabled{border-color:var(--hot)}
+.letters button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.letters button:disabled{opacity:.35;cursor:default}
+.letters button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}
+@media(max-width:600px){.letters{flex-wrap:nowrap;overflow-x:auto}.letters button{flex:none;min-width:40px;height:40px}}
 @media(max-width:900px){.cal-wrap{grid-template-columns:minmax(0,1fr);gap:16px}#cal-day{border-left:0;padding-left:0}}
 @media(max-width:600px){main{padding:20px 16px}}
 </style>
@@ -77,6 +85,7 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 </div>
 <div id="cal-day" aria-live="polite"></div>
 </section>
+<nav class="letters" id="letters" aria-label="Filtrar jogos por letra"></nav>
 <h2>Bônus ativos agora</h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game">Jogo</th><th scope="col" class="c-mult">Bônus</th><th scope="col">Evento</th><th scope="col" class="c-when">Prazo</th><th scope="col" class="c-src">Fonte</th></tr></thead>
@@ -98,7 +107,7 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 <thead><tr><th scope="col" class="c-game">Jogo</th><th scope="col">Notícias</th></tr></thead>
 <tbody id="news"></tbody>
 </table></div>
-<footer class="soft">Lista pesquisada em 19/12/2026. Eventos mudam de seção e somem sozinhos pela data, mas eventos novos precisam ser adicionados à lista. As novidades são buscadas automaticamente uma vez por dia. Confirme no jogo antes de contar com o bônus.</footer>
+<footer class="soft">Eventos e novidades da Steam são buscados uma vez por dia. Eventos de fora da Steam foram pesquisados em 19/12/2026 e são adicionados à mão. Confirme no jogo antes de contar com o bônus.</footer>
 </main>
 <script>
 // Para adicionar um evento, copie uma linha. Datas com Z são UTC; sem Z, horário local do visitante.
@@ -128,8 +137,14 @@ const EVENTS = [
   {"game":"Valorant","special":true,"bonus":"Night Market: skins com desconto","start":"2026-12-10T00:00:00","end":"2026-12-28T23:59:59","dateOnly":true,"url":"https://tracker.gg/valorant/articles/valorant-night-market-december-2026-everything-we-know"},
   {"game":"League of Legends","special":true,"bonus":"League Classic Pass: Act II (passe gratuito)","start":"2026-10-20T00:00:00","end":"2027-01-04T23:59:59","dateOnly":true,"url":"https://www.nerfplz.com/lol-calendar/"}
 ];
-// Jogos que aparecem primeiro em cada seção.
-const MAIN = ["Diablo IV", "Hunt: Showdown 1896", "Fortnite", "Counter-Strike 2", "ARC Raiders", "Valorant", "League of Legends", "Call of Duty: MW4 e Warzone"];
+// ALL junta os eventos manuais acima com os automáticos de news.json.
+let ALL = EVENTS, NEWS = [], letter = "";
+const letterOf = game => {
+  const c = game.normalize("NFD")[0].toUpperCase();
+  return c >= "A" && c <= "Z" ? c : "#";
+};
+const inLetter = x => !letter || letterOf(x.game) === letter;
+const byGame = (a, b) => a.game.localeCompare(b.game, "pt-BR", {sensitivity: "base"});
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -164,15 +179,17 @@ function emptyRow(text) {
 }
 function render() {
   const t = Date.now(), s = e => +new Date(e.start), f = e => +new Date(e.end);
-  const now = EVENTS.filter(e => s(e) <= t && t <= f(e)).sort((a, b) => MAIN.includes(b.game) - MAIN.includes(a.game) || f(a) - f(b));
-  const soon = EVENTS.filter(e => s(e) > t).sort((a, b) => s(a) - s(b));
+  const active = ALL.filter(e => s(e) <= t && t <= f(e));
+  const now = active.filter(inLetter).sort((a, b) => byGame(a, b) || f(a) - f(b));
+  const soon = ALL.filter(e => s(e) > t && inLetter(e)).sort((a, b) => byGame(a, b) || s(a) - s(b));
+  const suffix = letter ? " em jogos com " + letter + "." : ".";
   const fill = (id, list, active, empty) => document.getElementById(id).replaceChildren(
     ...(list.length ? list.map(e => row(e, active, id !== "special")) : [emptyRow(empty)]));
-  fill("now", now.filter(e => !e.special), true, "Nenhum bônus da lista está ativo agora.");
-  fill("special", now.filter(e => e.special), true, "Nenhum evento especial da lista está ativo agora.");
-  fill("soon", soon, false, "Nenhum próximo evento na lista.");
+  fill("now", now.filter(e => !e.special), true, "Nenhum bônus ativo" + suffix);
+  fill("special", now.filter(e => e.special), true, "Nenhum evento especial ativo" + suffix);
+  fill("soon", soon, false, "Nenhum evento em breve" + suffix);
   document.getElementById("summary").textContent =
-    now.length + (now.length === 1 ? " evento ativo" : " eventos ativos") + ". Horários no seu fuso.";
+    active.length + (active.length === 1 ? " evento ativo" : " eventos ativos") + ". Horários no seu fuso.";
 }
 render();
 setInterval(render, 60000);
@@ -182,9 +199,9 @@ const dayStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 let calSelected = dayStart(new Date());
 let calMonth = new Date(calSelected.getFullYear(), calSelected.getMonth(), 1);
-const eventsOn = d => EVENTS
+const eventsOn = d => ALL
   .filter(e => new Date(e.start) < addDays(d, 1) && new Date(e.end) >= d && (!e.hideEnd || d <= new Date())) // sem término divulgado: só até hoje
-  .sort((a, b) => !!a.special - !!b.special || MAIN.includes(b.game) - MAIN.includes(a.game));
+  .sort((a, b) => !!a.special - !!b.special || byGame(a, b));
 
 function showDay() {
   const list = eventsOn(calSelected), box = document.getElementById("cal-day");
@@ -247,30 +264,63 @@ document.getElementById("cal-today").onclick = () => {
 };
 drawCalendar();
 
+// Evento automático repetido de um manual: mesmo jogo, início e fim com até 2 dias de diferença.
+const gameKey = g => g.toLowerCase().replace(/\bonline\b|[^a-z0-9]/g, "");
+const near = (a, b) => Math.abs(new Date(a) - new Date(b)) <= 2 * 864e5;
+const sameEvent = (m, e) => gameKey(m.game) === gameKey(e.game) && !m.special === !e.special && near(m.start, e.start) && near(m.end, e.end);
+
+function renderNews() {
+  const list = NEWS.filter(inLetter).sort(byGame);
+  document.getElementById("news").replaceChildren(...(list.length ? list.map(g => {
+    const tr = el("tr", "news"), game = el("th", "", g.game), body = el("td");
+    game.scope = "row";
+    if (!g.items.length) body.append(el("p", "soft", "Nenhuma novidade nos últimos 14 dias."));
+    for (const n of g.items) {
+      const p = el("p"), a = el("a", "", n.title);
+      if (/^https?:/.test(n.url)) a.href = n.url;
+      a.target = "_blank"; a.rel = "noopener";
+      if (n.bonus) p.append(el("span", "tag", "Cita 2x XP: "));
+      p.append(a);
+      if (n.date) p.append(el("span", "soft", " " + fmt(n.date, true)));
+      body.append(p);
+    }
+    if (g.stale) body.append(el("p", "soft", "Fonte indisponível na última busca."));
+    tr.append(game, body);
+    return tr;
+  }) : [emptyRow("Nenhum jogo com " + letter + ".")]));
+}
+function drawLetters() {
+  const has = new Set([...ALL, ...NEWS].map(x => letterOf(x.game)));
+  const buttons = ["", "#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(l => {
+    const b = el("button", "", l || "Todos");
+    b.type = "button";
+    b.disabled = l !== "" && !has.has(l);
+    b.setAttribute("aria-pressed", String(l === letter));
+    b.onclick = () => {
+      letter = l;
+      for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
+      render();
+      renderNews();
+    };
+    return b;
+  });
+  document.getElementById("letters").replaceChildren(...buttons);
+}
+drawLetters();
+
 async function loadNews() {
   const info = document.getElementById("news-info");
   try {
     const r = await fetch("news.json", {cache: "no-cache"});
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
-    document.getElementById("news").replaceChildren(...data.games.map(g => {
-      const tr = el("tr", "news"), game = el("th", "", g.game), body = el("td");
-      game.scope = "row";
-      if (!g.items.length) body.append(el("p", "soft", "Nenhuma novidade nos últimos 14 dias."));
-      for (const n of g.items) {
-        const p = el("p"), a = el("a", "", n.title);
-        if (/^https?:/.test(n.url)) a.href = n.url;
-        a.target = "_blank"; a.rel = "noopener";
-        if (n.bonus) p.append(el("span", "tag", "Cita 2x XP: "));
-        p.append(a);
-        if (n.date) p.append(el("span", "soft", " " + fmt(n.date, true)));
-        body.append(p);
-      }
-      if (g.stale) body.append(el("p", "soft", "Fonte indisponível na última busca."));
-      tr.append(game, body);
-      return tr;
-    }));
-    info.textContent = "Notícias dos canais de cada jogo, buscadas em " + fmt(data.updated) + ". Confira as datas na notícia.";
+    NEWS = data.games;
+    ALL = EVENTS.concat(data.events.filter(e => !EVENTS.some(m => sameEvent(m, e))));
+    render();
+    renderNews();
+    drawLetters();
+    drawCalendar();
+    info.textContent = NEWS.length + " jogos acompanhados: os mais jogados da Steam e outros. Busca feita em " + fmt(data.updated) + ". Confira as datas na notícia.";
   } catch {
     info.textContent = "Não foi possível carregar as novidades agora.";
   }
