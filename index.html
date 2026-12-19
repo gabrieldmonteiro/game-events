@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>Game Events</title>
@@ -235,7 +235,7 @@ const EVENT_EN = {
 };
 const saved = key => { try { return localStorage.getItem(key); } catch { return null; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-let lang = saved("lang") || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+let lang = saved("lang") || "pt";
 if (!TEXT[lang]) lang = "pt";
 const L = (key, ...args) => typeof TEXT[lang][key] === "function" ? TEXT[lang][key](...args) : TEXT[lang][key];
 const ev = s => lang === "en" ? EVENT_EN[s] ?? s : s;
@@ -521,17 +521,15 @@ showNewsInfo();
 loadNews();
 
 // Botões do topo: tema, idioma e menu (?).
-const root = document.documentElement, systemDark = matchMedia("(prefers-color-scheme: dark)");
+const root = document.documentElement;
 function showTheme() {
-  const theme = root.dataset.theme || (systemDark.matches ? "dark" : "light");
-  for (const b of document.querySelectorAll("[data-set-theme]")) b.setAttribute("aria-pressed", String(b.dataset.setTheme === theme));
+  for (const b of document.querySelectorAll("[data-set-theme]")) b.setAttribute("aria-pressed", String(b.dataset.setTheme === root.dataset.theme));
 }
 for (const b of document.querySelectorAll("[data-set-theme]")) b.onclick = () => {
   root.dataset.theme = b.dataset.setTheme;
   save("theme", b.dataset.setTheme);
   showTheme();
 };
-systemDark.addEventListener("change", showTheme);
 showTheme();
 for (const b of document.querySelectorAll("[data-set-lang]")) b.onclick = () => {
   lang = b.dataset.setLang;
