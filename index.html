@@ -6,6 +6,9 @@
 <meta name="claude:search" content="Tabelas em português dos principais jogos online com bônus ativos, como 2x XP, e eventos especiais, com multiplicador, prazo e link da fonte, além de notícias recentes por jogo. Tem calendário mensal e mostra o que está ativo agora e o que vem a seguir, conforme o relógio do visitante. Calendário ou rastreador de double XP.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+</script>
 <style>
 :root{color-scheme:light dark;--bg:#f8f5f5;--ink:#1f1618;--soft:#655659;--line:#ddd1d3;--hot:#dc143c;--fill:#dc143c;--today:#ffef00}
 @media(prefers-color-scheme:dark){:root{--bg:#171213;--ink:#f3eaeb;--soft:#b3a1a4;--line:#3a2d30;--hot:#ef2b50;--fill:#dc143c;--today:#ffef00}}
@@ -22,7 +25,7 @@ p{margin:0}
 table{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed}
 th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 thead th{font-size:.85rem;color:var(--soft);font-weight:600;border-bottom:2px solid var(--ink)}
-.c-game{width:20%}.c-mult{width:10%}.c-when{width:26%}.c-src{width:90px}
+.c-game{width:20%}.c-mult{width:10%}.c-when{width:26%}.c-src{width:112px}
 .mult{font-weight:800;color:var(--hot);white-space:nowrap}
 h3{margin:0;font-size:1.12rem;line-height:1.3}
 .when{font-weight:600}
@@ -65,6 +68,25 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .letters button:disabled{opacity:.35;cursor:default}
 .letters button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}
 @media(max-width:600px){.letters{flex-wrap:nowrap;overflow-x:auto}.letters button{flex:none;min-width:40px;height:40px}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 20px}
+.tools{display:flex;align-items:center;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{display:flex;align-items:center;justify-content:center;width:44px;height:36px;padding:0;color:var(--ink);background:none;border:0;cursor:pointer}
+.seg button svg{display:block;border-radius:2px}
+.seg button[data-set-lang] svg{opacity:.5}
+.seg button[aria-pressed=true]{background:var(--fill);color:#fff}
+.seg button[aria-pressed=true] svg,.seg button:hover svg{opacity:1}
+.seg button:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+.about-wrap{position:relative}
+#btn-about{font:inherit;font-weight:700;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--hot);background:none;color:var(--ink);cursor:pointer}
+#btn-about:hover,#btn-about[aria-expanded=true]{background:var(--fill);color:#fff}
+#btn-about:focus-visible,.about-menu a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.about-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:10;display:flex;flex-direction:column;gap:8px;width:230px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0006}
+.about-menu[hidden]{display:none}
+.about-menu a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600}
+.about-menu a:hover{border-color:var(--hot)}
+.about-menu a.kofi{background:#29abe0;border-color:#29abe0;color:#08222d}
+.about-menu a.kofi:hover{background:#4dbbe8}
 .toggle{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .toggle::before{content:"▸";display:inline-block;width:1.1em;color:var(--hot)}
 .toggle[aria-expanded=true]::before{content:"▾"}
@@ -79,46 +101,152 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 </head>
 <body>
 <main>
+<header class="top">
+<div>
 <h1>Game Events</h1>
 <p class="soft" id="summary"></p>
-<nav class="letters" id="letters" aria-label="Filtrar jogos por letra"></nav>
+</div>
+<div class="tools">
+<div class="seg" role="group" data-i18n-aria="theme" aria-label="Tema">
+<button type="button" data-set-theme="light" data-i18n-aria="light" aria-label="Tema claro"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button type="button" data-set-theme="dark" data-i18n-aria="dark" aria-label="Tema escuro"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></svg></button>
+</div>
+<div class="seg" role="group" aria-label="Idioma / Language">
+<button type="button" data-set-lang="pt" aria-label="Português (Brasil)" title="Português (Brasil)"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M14 2.5 25 10l-11 7.5L3 10z"/><circle cx="14" cy="10" r="4.4" fill="#002776"/><path d="M9.8 9.2c3-.6 6 .2 8.3 2.2" fill="none" stroke="#fff"/></svg></button>
+<button type="button" data-set-lang="en" aria-label="English (US)" title="English (US)"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h28M0 3.85h28M0 6.92h28M0 10h28M0 13.08h28M0 16.15h28M0 19.23h28"/><path fill="#3c3b6e" d="M0 0h12v10.8H0z"/><path stroke="#fff" stroke-width="1.2" stroke-dasharray="1.2 1.6" d="M1.4 2.2h10M1.4 5.4h10M1.4 8.6h10"/></svg></button>
+</div>
+<div class="about-wrap">
+<button type="button" id="btn-about" data-i18n-aria="about" aria-label="Sobre" aria-expanded="false" aria-controls="about">?</button>
+<div id="about" class="about-menu" hidden>
+<a href="https://gabrieldmonteiro.com.br" target="_blank" rel="noopener" data-i18n="aboutDev">Sobre o desenvolvedor</a>
+<a href="https://ko-fi.com/monsteruxo" target="_blank" rel="noopener" class="kofi"><img src="kofi.png" alt="" width="20" height="20"><span data-i18n="kofi">Apoie no Ko-Fi</span></a>
+</div>
+</div>
+</div>
+</header>
+<nav class="letters" id="letters" data-i18n-aria="letters" aria-label="Filtrar jogos por letra"></nav>
 <section class="cal-wrap" aria-labelledby="cal-title">
 <div>
 <div class="cal-head">
-<h2 id="cal-title">Calendário</h2>
+<h2 id="cal-title" data-i18n="calendar">Calendário</h2>
 <span id="cal-month" aria-live="polite"></span>
-<button type="button" id="cal-prev" aria-label="Mês anterior">‹</button>
-<button type="button" id="cal-today">Hoje</button>
-<button type="button" id="cal-next" aria-label="Próximo mês">›</button>
+<button type="button" id="cal-prev" data-i18n-aria="prev" aria-label="Mês anterior">‹</button>
+<button type="button" id="cal-today" data-i18n="today">Hoje</button>
+<button type="button" id="cal-next" data-i18n-aria="next" aria-label="Próximo mês">›</button>
 </div>
 <div class="cal" id="cal"></div>
 </div>
 <div id="cal-day" aria-live="polite"></div>
 </section>
-<h2>Bônus ativos agora</h2>
+<h2 data-i18n="now">Bônus ativos agora</h2>
 <div class="table"><table>
-<thead><tr><th scope="col" class="c-game">Jogo</th><th scope="col" class="c-mult">Bônus</th><th scope="col">Evento</th><th scope="col" class="c-when">Prazo</th><th scope="col" class="c-src">Fonte</th></tr></thead>
+<thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" class="c-mult" data-i18n="bonus">Bônus</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="deadline">Prazo</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="now"></tbody>
 </table></div>
-<h2>Eventos especiais ativos</h2>
+<h2 data-i18n="special">Eventos especiais ativos</h2>
 <div class="table"><table>
-<thead><tr><th scope="col" class="c-game">Jogo</th><th scope="col">Evento</th><th scope="col" class="c-when">Prazo</th><th scope="col" class="c-src">Fonte</th></tr></thead>
+<thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="deadline">Prazo</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="special"></tbody>
 </table></div>
-<h2>Em breve</h2>
+<h2 data-i18n="soon">Em breve</h2>
 <div class="table"><table>
-<thead><tr><th scope="col" class="c-game">Jogo</th><th scope="col" class="c-mult">Bônus</th><th scope="col">Evento</th><th scope="col" class="c-when">Período</th><th scope="col" class="c-src">Fonte</th></tr></thead>
+<thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" class="c-mult" data-i18n="bonus">Bônus</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="period">Período</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="soon"></tbody>
 </table></div>
-<h2>Novidades recentes</h2>
+<h2 data-i18n="news">Novidades recentes</h2>
 <p class="soft" id="news-info">Carregando novidades…</p>
 <div class="table"><table>
-<thead><tr><th scope="col" class="c-game">Jogo</th><th scope="col">Notícias</th></tr></thead>
+<thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" data-i18n="newsCol">Notícias</th></tr></thead>
 <tbody id="news"></tbody>
 </table></div>
-<footer class="soft">Eventos e novidades da Steam são buscados uma vez por dia. Eventos de fora da Steam foram pesquisados em 19/12/2026 e são adicionados à mão. Confirme no jogo antes de contar com o bônus.</footer>
+<footer class="soft" data-i18n="footer">Eventos e novidades da Steam são buscados uma vez por dia. Eventos de fora da Steam foram pesquisados em 19/12/2026 e são adicionados à mão. Confirme no jogo antes de contar com o bônus.</footer>
 </main>
 <script>
+// Textos da interface. Textos dos eventos manuais ficam em EVENT_EN, com o original como chave.
+const TEXT = {
+  pt: {
+    locale: "pt-BR", theme: "Tema", light: "Tema claro", dark: "Tema escuro", about: "Sobre", aboutDev: "Sobre o desenvolvedor", kofi: "Apoie no Ko-Fi",
+    calendar: "Calendário", today: "Hoje", prev: "Mês anterior", next: "Próximo mês", letters: "Filtrar jogos por letra", all: "Todos",
+    now: "Bônus ativos agora", special: "Eventos especiais ativos", soon: "Em breve", news: "Novidades recentes",
+    game: "Jogo", bonus: "Bônus", event: "Evento", deadline: "Prazo", period: "Período", source: "Fonte", newsCol: "Notícias",
+    footer: "Eventos e novidades da Steam são buscados uma vez por dia. Eventos de fora da Steam foram pesquisados em 19/12/2026 e são adicionados à mão. Confirme no jogo antes de contar com o bônus.",
+    days: ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"],
+    viewSource: "Ver fonte", specialTag: "Especial", noEnd: "término não divulgado",
+    until: d => "Até " + d, range: (a, b) => "De " + a + " até " + b, started: d => "Começou em " + d, starts: d => "Começa em " + d,
+    firstEnd: d => "Primeiro término: " + d, firstStart: d => "Primeiro início: " + d,
+    events: n => n + (n === 1 ? " evento" : " eventos"), specials: n => n + (n === 1 ? " evento especial" : " eventos especiais"),
+    summary: n => n + (n === 1 ? " evento ativo" : " eventos ativos") + ". Horários no seu fuso.",
+    more: n => "+" + n + " mais", short: n => n + " ev.",
+    inLetter: l => l ? " em jogos com " + l + "." : ".",
+    noNow: "Nenhum bônus ativo", noSpecial: "Nenhum evento especial ativo", noSoon: "Nenhum evento em breve", noDay: "Nenhum evento neste dia",
+    noGame: l => "Nenhum jogo com " + l + ".", noNews: "Nenhuma novidade nos últimos 14 dias.", cites: "Cita 2x XP: ", stale: "Fonte indisponível na última busca.",
+    newsLoading: "Carregando novidades…", newsError: "Não foi possível carregar as novidades agora.",
+    newsInfo: (n, d) => n + " jogos acompanhados: os mais jogados da Steam e outros. Busca feita em " + d + ". Confira as datas na notícia."
+  },
+  en: {
+    locale: "en-US", theme: "Theme", light: "Light theme", dark: "Dark theme", about: "About", aboutDev: "About the developer", kofi: "Support on Ko-Fi",
+    calendar: "Calendar", today: "Today", prev: "Previous month", next: "Next month", letters: "Filter games by letter", all: "All",
+    now: "Active bonuses", special: "Active special events", soon: "Coming soon", news: "Recent news",
+    game: "Game", bonus: "Bonus", event: "Event", deadline: "Ends", period: "Dates", source: "Source", newsCol: "News",
+    footer: "Steam events and news are fetched once a day. Events from outside Steam were researched on 12/19/2026 and are added by hand. Check in the game before counting on a bonus.",
+    days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    viewSource: "View source", specialTag: "Special", noEnd: "end date not announced",
+    until: d => "Until " + d, range: (a, b) => a + " to " + b, started: d => "Started " + d, starts: d => "Starts " + d,
+    firstEnd: d => "First to end: " + d, firstStart: d => "First to start: " + d,
+    events: n => n + (n === 1 ? " event" : " events"), specials: n => n + (n === 1 ? " special event" : " special events"),
+    summary: n => n + (n === 1 ? " active event" : " active events") + ". Times are in your time zone.",
+    more: n => "+" + n + " more", short: n => n + " ev.",
+    inLetter: l => l ? " for games under " + l + "." : ".",
+    noNow: "No active bonuses", noSpecial: "No active special events", noSoon: "No upcoming events", noDay: "No events on this day",
+    noGame: l => "No games under " + l + ".", noNews: "No news in the last 14 days.", cites: "Mentions 2x XP: ", stale: "Source unavailable in the last update.",
+    newsLoading: "Loading news…", newsError: "News could not be loaded right now.",
+    newsInfo: (n, d) => n + " games tracked: the most played on Steam and others. Last update: " + d + ". Check the dates in each post."
+  }
+};
+const EVENT_EN = {
+  "até 5x": "up to 5x", "1,5x": "1.5x", "Bônus": "Bonus",
+  "XP por ações na partida: Battle Royale, First-Person e Reload": "XP from match actions: Battle Royale, First-Person and Reload",
+  "XP no fim de semana do Winter's Jest": "XP during the Winter's Jest weekend",
+  "Outra fonte cita término em 21/12.": "Another source says it ends on 12/21.",
+  "Pontos de habilidade e expertise": "Skill points and expertise",
+  "GTA$ e RP: 5x em entregas de pizza, 3x em Snowball Deathmatch, 2x em venda de cocaína": "GTA$ and RP: 5x on Pizza Deliveries, 3x on Snowball Deathmatch, 2x on Cocaine Sell Missions",
+  "Algumas fontes citam término em 23/12.": "Some sources say it ends on 12/23.",
+  "S.C.O.R.E. (nível da temporada, não XP) e mutações duplas": "S.C.O.R.E. (season rank, not XP) and double mutations",
+  "Calendário da comunidade, não oficial.": "Community calendar, not official.",
+  "XP de reides no Winter Holiday": "Raid XP during Winter Holiday",
+  "XP no fim de semana": "XP during the weekend",
+  "Winterfest: presentes e missões": "Winterfest: presents and quests",
+  "Algumas fontes citam término em 07/01.": "Some sources say it ends on 01/07.",
+  "War on Christmas (MW4 e Warzone): passe de evento com ficha de 2x XP de 1 hora": "War on Christmas (MW4 and Warzone): event pass with a 1-hour 2x XP token",
+  "Término não confirmado; outra fonte cita 31/12.": "End date not confirmed; another source says 12/31.",
+  "Winter Wanderland: desafios e cupons": "Winter Wanderland: challenges and coupons",
+  "Winter Express: modo por tempo limitado": "Winter Express: limited-time mode",
+  "Frosty Fest: itens grátis e Tactical Snow Day": "Frosty Fest: free items and Tactical Snow Day",
+  "Outra fonte cita término em 05/01.": "Another source says it ends on 01/05.",
+  "Feast of Winter Veil: presentes a partir de 25/12": "Feast of Winter Veil: presents from 12/25",
+  "Termina durante o dia 02/01.": "Ends during the day on 01/02.",
+  "Starlight Celebration: montaria de trenó": "Starlight Celebration: sleigh mount",
+  "Bloodpoints de ações do evento Bone Chill, com a oferenda Mistle Toes": "Bloodpoints from Bone Chill event actions, with the Mistle Toes offering",
+  "Carrion's Call, com o evento comunitário Winter's Gift": "Carrion's Call, with the Winter's Gift community event",
+  "Término não divulgado.": "End date not announced.",
+  "Calendário diário do Cassio: um cosmético por dia": "Cassio's daily calendar: one cosmetic per day",
+  "Night Market: skins com desconto": "Night Market: discounted skins",
+  "League Classic Pass: Act II (passe gratuito)": "League Classic Pass: Act II (free pass)"
+};
+const saved = key => { try { return localStorage.getItem(key); } catch { return null; } };
+const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+let lang = saved("lang") || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+if (!TEXT[lang]) lang = "pt";
+const L = (key, ...args) => typeof TEXT[lang][key] === "function" ? TEXT[lang][key](...args) : TEXT[lang][key];
+const ev = s => lang === "en" ? EVENT_EN[s] ?? s : s;
+function applyStatic() {
+  document.documentElement.lang = L("locale");
+  for (const n of document.querySelectorAll("[data-i18n]")) n.textContent = L(n.dataset.i18n);
+  for (const n of document.querySelectorAll("[data-i18n-aria]")) n.setAttribute("aria-label", L(n.dataset.i18nAria));
+  for (const n of document.querySelectorAll("[data-set-lang]")) n.setAttribute("aria-pressed", String(n.dataset.setLang === lang));
+}
+applyStatic();
+
 // Para adicionar um evento, copie uma linha. Datas com Z são UTC; sem Z, horário local do visitante.
 // special: evento sem multiplicador; nos demais, use mult (ex.: "2x").
 // dateOnly: a fonte não informa horário, então só o dia é exibido.
@@ -161,23 +289,23 @@ const el = (tag, cls, text) => {
   if (text) n.textContent = text;
   return n;
 };
-const fmt = (iso, dateOnly) => new Date(iso).toLocaleString("pt-BR", dateOnly
+const fmt = (iso, dateOnly) => new Date(iso).toLocaleString(L("locale"), dateOnly
   ? {day:"2-digit", month:"2-digit"}
   : {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
 
 function row(e, active, showMult) {
-  const tr = el("tr"), game = el("th", "", e.game), when = el("td"), src = el("td"), a = el("a", "", "Ver fonte");
+  const tr = el("tr"), game = el("th", "", e.game), when = el("td"), src = el("td"), a = el("a", "", L("viewSource"));
   game.scope = "row";
-  let text = active ? "Até " + fmt(e.end, e.dateOnly) : "De " + fmt(e.start, e.dateOnly) + " até " + fmt(e.end, e.dateOnly);
-  if (e.hideEnd) text = (active ? "Começou em " : "Começa em ") + fmt(e.start, e.dateOnly);
+  let text = active ? L("until", fmt(e.end, e.dateOnly)) : L("range", fmt(e.start, e.dateOnly), fmt(e.end, e.dateOnly));
+  if (e.hideEnd) text = L(active ? "started" : "starts", fmt(e.start, e.dateOnly));
   when.append(el("div", "when", text));
-  if (e.note) when.append(el("div", "soft", e.note));
+  if (e.note) when.append(el("div", "soft", ev(e.note)));
   a.href = e.url; a.target = "_blank"; a.rel = "noopener";
-  a.setAttribute("aria-label", "Ver fonte: " + e.game);
+  a.setAttribute("aria-label", L("viewSource") + ": " + e.game);
   src.append(a);
   tr.append(game);
-  if (showMult) tr.append(el("td", e.special ? "soft" : "mult", e.special ? "Especial" : e.mult));
-  tr.append(el("td", "", e.bonus), when, src);
+  if (showMult) tr.append(el("td", e.special ? "soft" : "mult", e.special ? L("specialTag") : ev(e.mult)));
+  tr.append(el("td", "", ev(e.bonus)), when, src);
   return tr;
 }
 // Jogo com mais de um evento na seção vira uma linha recolhível. OPEN guarda o que está aberto.
@@ -203,15 +331,15 @@ function groupRows(id, list, active) {
     th.append(b);
     tr.append(th);
     if (showMult) {
-      const mults = [...new Set(events.filter(e => !e.special).map(e => e.mult))];
-      tr.append(el("td", mults.length ? "mult" : "soft", mults.join(", ") || "Especial"));
+      const mults = [...new Set(events.filter(e => !e.special).map(e => ev(e.mult)))];
+      tr.append(el("td", mults.length ? "mult" : "soft", mults.join(", ") || L("specialTag")));
     }
     const dated = active ? events.filter(e => !e.hideEnd) : events, field = active ? "end" : "start";
     if (dated.length) {
       const first = dated.reduce((a, e) => new Date(e[field]) < new Date(a[field]) ? e : a);
-      when.append(el("div", "soft", (active ? "Primeiro término: " : "Primeiro início: ") + fmt(first[field], first.dateOnly)));
+      when.append(el("div", "soft", L(active ? "firstEnd" : "firstStart", fmt(first[field], first.dateOnly))));
     }
-    tr.append(el("td", "soft", events.length + " eventos"), when, el("td"));
+    tr.append(el("td", "soft", L("events", events.length)), when, el("td"));
     show(OPEN.has(key));
     return [tr, ...rows];
   });
@@ -227,14 +355,14 @@ function render() {
   const active = ALL.filter(e => s(e) <= t && t <= f(e));
   const now = active.filter(inLetter).sort((a, b) => byGame(a, b) || f(a) - f(b));
   const soon = ALL.filter(e => s(e) > t && inLetter(e)).sort((a, b) => byGame(a, b) || s(a) - s(b));
-  const suffix = letter ? " em jogos com " + letter + "." : ".";
+  const suffix = L("inLetter", letter);
   const fill = (id, list, active, empty) => document.getElementById(id).replaceChildren(
     ...(list.length ? groupRows(id, list, active) : [emptyRow(empty)]));
-  fill("now", now.filter(e => !e.special), true, "Nenhum bônus ativo" + suffix);
-  fill("special", now.filter(e => e.special), true, "Nenhum evento especial ativo" + suffix);
-  fill("soon", soon, false, "Nenhum evento em breve" + suffix);
+  fill("now", now.filter(e => !e.special), true, L("noNow") + suffix);
+  fill("special", now.filter(e => e.special), true, L("noSpecial") + suffix);
+  fill("soon", soon, false, L("noSoon") + suffix);
   document.getElementById("summary").textContent =
-    active.length + (active.length === 1 ? " evento ativo" : " eventos ativos") + ". Horários no seu fuso.";
+    L("summary", active.length);
 }
 render();
 setInterval(render, 60000);
@@ -252,9 +380,9 @@ function showDay() {
   const list = eventsOn(calSelected), box = document.getElementById("cal-day");
   const line = e => {
     const p = el("p");
-    if (!e.special) p.append(el("span", "tag", e.mult + " "));
-    p.append(el("strong", "", e.game), el("span", "", ": " + e.bonus));
-    p.append(el("span", "soft", e.hideEnd ? " (término não divulgado)" : " (até " + fmt(e.end, e.dateOnly) + ")"));
+    if (!e.special) p.append(el("span", "tag", ev(e.mult) + " "));
+    p.append(el("strong", "", e.game), el("span", "", ": " + ev(e.bonus)));
+    p.append(el("span", "soft", " (" + (e.hideEnd ? L("noEnd") : L("until", fmt(e.end, e.dateOnly)).replace(/^./, c => c.toLowerCase())) + ")"));
     return p;
   };
   // Jogo com mais de um evento no dia vira um grupo recolhível.
@@ -264,25 +392,25 @@ function showDay() {
     return [...groups].map(([game, items]) => {
       if (items.length === 1) return line(items[0]);
       const d = el("details", "day-group"), s = el("summary");
-      const mults = [...new Set(items.filter(e => !e.special).map(e => e.mult))];
+      const mults = [...new Set(items.filter(e => !e.special).map(e => ev(e.mult)))];
       if (mults.length) s.append(el("span", "tag", mults.join(", ") + " "));
-      s.append(el("strong", "", game), el("span", "soft", " (" + items.length + " eventos)"));
+      s.append(el("strong", "", game), el("span", "soft", " (" + L("events", items.length) + ")"));
       d.append(s, ...items.map(line));
       return d;
     });
   };
   const bonus = list.filter(e => !e.special), special = list.filter(e => e.special);
-  box.replaceChildren(el("h3", "", calSelected.toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long"})), ...lines(bonus));
+  box.replaceChildren(el("h3", "", calSelected.toLocaleDateString(L("locale"), {weekday: "long", day: "numeric", month: "long"})), ...lines(bonus));
   if (special.length) {
     const d = el("details");
     d.open = !bonus.length;
-    d.append(el("summary", "", special.length + (special.length === 1 ? " evento especial" : " eventos especiais")), ...lines(special));
+    d.append(el("summary", "", L("specials", special.length)), ...lines(special));
     box.append(d);
   }
-  if (!list.length) box.append(el("p", "soft", "Nenhum evento neste dia" + (letter ? " em jogos com " + letter + "." : ".")));
+  if (!list.length) box.append(el("p", "soft", L("noDay") + L("inLetter", letter)));
 }
 function drawCalendar() {
-  const name = calMonth.toLocaleDateString("pt-BR", {month: "long", year: "numeric"});
+  const name = calMonth.toLocaleDateString(L("locale"), {month: "long", year: "numeric"});
   document.getElementById("cal-month").textContent = name[0].toUpperCase() + name.slice(1);
   const first = addDays(calMonth, -calMonth.getDay());
   const total = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0).getDate();
@@ -293,13 +421,13 @@ function drawCalendar() {
     if (d.getMonth() !== calMonth.getMonth()) b.className += " out";
     if (+d === +dayStart(new Date())) b.className += " today";
     b.setAttribute("aria-pressed", String(+d === +calSelected));
-    b.setAttribute("aria-label", d.toLocaleDateString("pt-BR", {day: "numeric", month: "long"}) + ", " + list.length + (list.length === 1 ? " evento" : " eventos"));
+    b.setAttribute("aria-label", d.toLocaleDateString(L("locale"), {day: "numeric", month: "long"}) + ", " + L("events", list.length));
     b.append(el("span", "num", String(d.getDate())));
-    for (const e of list.slice(0, 2)) b.append(el("span", e.special ? "chip" : "chip bonus", (e.special ? "" : e.mult + " ") + e.game));
+    for (const e of list.slice(0, 2)) b.append(el("span", e.special ? "chip" : "chip bonus", (e.special ? "" : ev(e.mult) + " ") + e.game));
     if (list.length) {
       const more = el("span", "more");
-      if (list.length > 2) more.append(el("span", "long", "+" + (list.length - 2) + " mais"));
-      more.append(el("span", "short", String(list.length) + " ev."));
+      if (list.length > 2) more.append(el("span", "long", L("more", list.length - 2)));
+      more.append(el("span", "short", L("short", list.length)));
       b.append(more);
     }
     b.onclick = () => {
@@ -310,7 +438,7 @@ function drawCalendar() {
     return b;
   });
   document.getElementById("cal").replaceChildren(
-    ...["dom", "seg", "ter", "qua", "qui", "sex", "sáb"].map(x => el("div", "dow", x)), ...days);
+    ...L("days").map(x => el("div", "dow", x)), ...days);
   showDay();
 }
 const moveMonth = n => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + n, 1); drawCalendar(); };
@@ -333,25 +461,25 @@ function renderNews() {
   document.getElementById("news").replaceChildren(...(list.length ? list.map(g => {
     const tr = el("tr", "news"), game = el("th", "", g.game), body = el("td");
     game.scope = "row";
-    if (!g.items.length) body.append(el("p", "soft", "Nenhuma novidade nos últimos 14 dias."));
+    if (!g.items.length) body.append(el("p", "soft", L("noNews")));
     for (const n of g.items) {
       const p = el("p"), a = el("a", "", n.title);
       if (/^https?:/.test(n.url)) a.href = n.url;
       a.target = "_blank"; a.rel = "noopener";
-      if (n.bonus) p.append(el("span", "tag", "Cita 2x XP: "));
+      if (n.bonus) p.append(el("span", "tag", L("cites")));
       p.append(a);
       if (n.date) p.append(el("span", "soft", " " + fmt(n.date, true)));
       body.append(p);
     }
-    if (g.stale) body.append(el("p", "soft", "Fonte indisponível na última busca."));
+    if (g.stale) body.append(el("p", "soft", L("stale")));
     tr.append(game, body);
     return tr;
-  }) : [emptyRow("Nenhum jogo com " + letter + ".")]));
+  }) : [emptyRow(L("noGame", letter))]));
 }
 function drawLetters() {
   const has = new Set([...ALL, ...NEWS].map(x => letterOf(x.game)));
   const buttons = ["", "#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(l => {
-    const b = el("button", "", l || "Todos");
+    const b = el("button", "", l || L("all"));
     b.type = "button";
     b.disabled = l !== "" && !has.has(l);
     b.setAttribute("aria-pressed", String(l === letter));
@@ -368,24 +496,60 @@ function drawLetters() {
 }
 drawLetters();
 
+let newsState = "newsLoading", newsUpdated = "";
+function showNewsInfo() {
+  document.getElementById("news-info").textContent = newsUpdated ? L("newsInfo", NEWS.length, fmt(newsUpdated)) : L(newsState);
+}
 async function loadNews() {
-  const info = document.getElementById("news-info");
   try {
     const r = await fetch("news.json", {cache: "no-cache"});
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
     NEWS = data.games;
     ALL = EVENTS.concat(data.events.filter(e => !EVENTS.some(m => sameEvent(m, e))));
+    newsUpdated = data.updated;
     render();
     renderNews();
     drawLetters();
     drawCalendar();
-    info.textContent = NEWS.length + " jogos acompanhados: os mais jogados da Steam e outros. Busca feita em " + fmt(data.updated) + ". Confira as datas na notícia.";
   } catch {
-    info.textContent = "Não foi possível carregar as novidades agora.";
+    newsState = "newsError";
   }
+  showNewsInfo();
 }
+showNewsInfo();
 loadNews();
+
+// Botões do topo: tema, idioma e menu (?).
+const root = document.documentElement, systemDark = matchMedia("(prefers-color-scheme: dark)");
+function showTheme() {
+  const theme = root.dataset.theme || (systemDark.matches ? "dark" : "light");
+  for (const b of document.querySelectorAll("[data-set-theme]")) b.setAttribute("aria-pressed", String(b.dataset.setTheme === theme));
+}
+for (const b of document.querySelectorAll("[data-set-theme]")) b.onclick = () => {
+  root.dataset.theme = b.dataset.setTheme;
+  save("theme", b.dataset.setTheme);
+  showTheme();
+};
+systemDark.addEventListener("change", showTheme);
+showTheme();
+for (const b of document.querySelectorAll("[data-set-lang]")) b.onclick = () => {
+  lang = b.dataset.setLang;
+  save("lang", lang);
+  applyStatic();
+  render();
+  if (NEWS.length) renderNews();
+  drawLetters();
+  drawCalendar();
+  showNewsInfo();
+};
+const aboutBtn = document.getElementById("btn-about"), about = document.getElementById("about");
+const showAbout = open => { about.hidden = !open; aboutBtn.setAttribute("aria-expanded", String(open)); };
+aboutBtn.onclick = () => showAbout(about.hidden);
+document.addEventListener("click", e => { if (!e.target.closest(".about-wrap")) showAbout(false); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !about.hidden) { showAbout(false); aboutBtn.focus(); }
+});
 </script>
 </body>
 </html>
