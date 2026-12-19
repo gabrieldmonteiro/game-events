@@ -57,7 +57,7 @@ summary{cursor:pointer;padding:4px 0;font-weight:600}
 summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 @media(max-width:600px){.day{min-height:56px;align-items:center;padding:4px 2px}.today .num{align-self:center}.chip,.more .long{display:none}.more .short{display:inline}.cal-head{flex-wrap:wrap}.cal-head h2{width:100%}#cal-month{margin-right:auto}}
 #cal-day{max-height:640px;overflow-y:auto}
-.letters{display:flex;flex-wrap:wrap;gap:4px;position:sticky;top:0;background:var(--bg);padding:12px 0;margin-top:28px;border-bottom:1px solid var(--line);z-index:1}
+.letters{display:flex;flex-wrap:wrap;gap:4px;position:sticky;top:0;background:var(--bg);padding:12px 0;margin-top:12px;border-bottom:1px solid var(--line);z-index:1}
 .letters button{font:inherit;font-size:.9rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;min-width:34px;height:34px;padding:0 8px;cursor:pointer}
 .letters button:hover:enabled{border-color:var(--hot)}
 .letters button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
@@ -72,6 +72,7 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 <main>
 <h1>Game Events</h1>
 <p class="soft" id="summary"></p>
+<nav class="letters" id="letters" aria-label="Filtrar jogos por letra"></nav>
 <section class="cal-wrap" aria-labelledby="cal-title">
 <div>
 <div class="cal-head">
@@ -85,7 +86,6 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 </div>
 <div id="cal-day" aria-live="polite"></div>
 </section>
-<nav class="letters" id="letters" aria-label="Filtrar jogos por letra"></nav>
 <h2>Bônus ativos agora</h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game">Jogo</th><th scope="col" class="c-mult">Bônus</th><th scope="col">Evento</th><th scope="col" class="c-when">Prazo</th><th scope="col" class="c-src">Fonte</th></tr></thead>
@@ -200,7 +200,7 @@ const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 
 let calSelected = dayStart(new Date());
 let calMonth = new Date(calSelected.getFullYear(), calSelected.getMonth(), 1);
 const eventsOn = d => ALL
-  .filter(e => new Date(e.start) < addDays(d, 1) && new Date(e.end) >= d && (!e.hideEnd || d <= new Date())) // sem término divulgado: só até hoje
+  .filter(e => inLetter(e) && new Date(e.start) < addDays(d, 1) && new Date(e.end) >= d && (!e.hideEnd || d <= new Date())) // sem término divulgado: só até hoje
   .sort((a, b) => !!a.special - !!b.special || byGame(a, b));
 
 function showDay() {
@@ -220,7 +220,7 @@ function showDay() {
     d.append(el("summary", "", special.length + (special.length === 1 ? " evento especial" : " eventos especiais")), ...special.map(line));
     box.append(d);
   }
-  if (!list.length) box.append(el("p", "soft", "Nenhum evento da lista neste dia."));
+  if (!list.length) box.append(el("p", "soft", "Nenhum evento neste dia" + (letter ? " em jogos com " + letter + "." : ".")));
 }
 function drawCalendar() {
   const name = calMonth.toLocaleDateString("pt-BR", {month: "long", year: "numeric"});
@@ -301,6 +301,7 @@ function drawLetters() {
       for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
       render();
       renderNews();
+      drawCalendar();
     };
     return b;
   });
