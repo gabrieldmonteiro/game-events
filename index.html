@@ -16,7 +16,7 @@ try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark"
 :root[data-theme=dark]{color-scheme:dark;--bg:#171213;--ink:#f3eaeb;--soft:#b3a1a4;--line:#3a2d30;--hot:#ef2b50;--fill:#dc143c;--today:#ffef00}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
-main{max-width:1500px;margin:0;padding:28px}
+main{margin:0;padding:28px}
 h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:1.2rem;margin:40px 0 4px}
 p{margin:0}
@@ -69,7 +69,7 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .letters button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}
 @media(max-width:600px){.letters{flex-wrap:nowrap;overflow-x:auto}.letters button{flex:none;min-width:40px;height:40px}}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px 20px}
-.tools{display:flex;align-items:center;gap:10px}
+.tools{display:flex;align-items:center;gap:10px;margin-left:auto}
 .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{display:flex;align-items:center;justify-content:center;width:44px;height:36px;padding:0;color:var(--ink);background:none;border:0;cursor:pointer}
 .seg button svg{display:block;border-radius:2px}
@@ -97,6 +97,65 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 #cal-day .day-group p{padding-left:1.1em}
 @media(max-width:900px){.cal-wrap{grid-template-columns:minmax(0,1fr);gap:16px}#cal-day{border-left:0;padding-left:0}}
 @media(max-width:600px){main{padding:20px 16px}}
+.tabs{display:none}
+#news-more{font:inherit;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;height:44px;padding:0 20px;margin-top:16px;cursor:pointer}
+#news-more:hover{border-color:var(--hot)}
+#news-more[hidden]{display:none}
+#news-more:focus-visible,.tabs button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media(max-width:900px){#cal-day{max-height:none;overflow:visible;padding-top:0}}
+@media(max-width:600px){
+main{padding:16px 16px 40px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px}
+.top>div:first-child{display:contents}
+.tools{grid-column:2;grid-row:1}
+#summary{grid-column:1/-1}
+h1{font-size:1.45rem;margin-bottom:2px}
+.tools{flex:none;gap:6px}
+.seg button{width:36px}
+.seg button[data-set-lang] svg{width:24px;height:17px}
+.letters{margin:12px -16px 0;padding:8px 16px;gap:6px;scrollbar-width:none}
+.letters::-webkit-scrollbar{display:none}
+.letters button{min-width:44px;height:44px}
+.cal-wrap{margin-top:16px}
+.cal-head{flex-wrap:nowrap}
+#cal-title,.sec h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cal-month{font-size:1.15rem;font-weight:700}
+.cal-head button{height:44px;min-width:44px}
+.day{min-height:52px;justify-content:center;gap:0}
+.more{display:flex;align-items:center;gap:4px;line-height:1.4}
+.has-bonus .more::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hot)}
+#cal-day p{padding:8px 0;border-bottom:1px solid var(--line)}
+#cal-day summary{padding:12px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px -16px 0;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:.88rem;font-weight:600;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;padding:10px 2px;min-height:56px;cursor:pointer}
+.tabs button span{display:block;font-size:.8rem;font-weight:400;font-variant-numeric:tabular-nums}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--hot)}
+.sec:not(.on){display:none}
+#news-info{margin-top:12px}
+.table{overflow:visible;margin-top:0}
+table{display:block;min-width:0}
+thead{display:none}
+tbody{display:block}
+tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+tr[hidden]{display:none}
+tr>*{display:block;padding:0;border:0}
+tbody th{grid-column:1;grid-row:1}
+.d-mult{grid-column:2;grid-row:1}
+.d-event{grid-column:1/-1}
+.d-when{grid-column:1}
+.d-when .when{font-size:.92rem}
+.d-src{grid-column:2;align-self:end}
+.d-src a{display:inline-block;padding:4px 0}
+.group .d-event{grid-column:2;grid-row:1}
+.group .d-mult{grid-column:2;grid-row:2}
+.group .d-src{display:none}
+.toggle{min-height:28px}
+.child{margin-left:1.1em;padding:12px 0}
+.child th{display:none}
+.news td,td[colspan]{grid-column:1/-1}
+.news a{display:inline-block;padding:3px 0}
+#news-more{width:100%}
+}
 </style>
 </head>
 <body>
@@ -138,27 +197,37 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 </div>
 <div id="cal-day" aria-live="polite"></div>
 </section>
+<nav class="tabs" id="tabs" data-i18n-aria="sections" aria-label="Seções"></nav>
+<section class="sec" id="sec-now">
 <h2 data-i18n="now">Bônus ativos agora</h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" class="c-mult" data-i18n="bonus">Bônus</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="deadline">Prazo</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="now"></tbody>
 </table></div>
+</section>
+<section class="sec" id="sec-special">
 <h2 data-i18n="special">Eventos especiais ativos</h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="deadline">Prazo</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="special"></tbody>
 </table></div>
+</section>
+<section class="sec" id="sec-soon">
 <h2 data-i18n="soon">Em breve</h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" class="c-mult" data-i18n="bonus">Bônus</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="period">Período</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="soon"></tbody>
 </table></div>
+</section>
+<section class="sec" id="sec-news">
 <h2 data-i18n="news">Novidades recentes</h2>
 <p class="soft" id="news-info">Carregando novidades…</p>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" data-i18n="newsCol">Notícias</th></tr></thead>
 <tbody id="news"></tbody>
 </table></div>
+<button type="button" id="news-more" data-i18n="showMore" hidden>Mostrar mais jogos</button>
+</section>
 <footer class="soft" data-i18n="footer">Eventos e novidades da Steam são buscados uma vez por dia. Eventos de fora da Steam foram pesquisados em 19/12/2026 e são adicionados à mão. Confirme no jogo antes de contar com o bônus.</footer>
 </main>
 <script>
@@ -166,7 +235,8 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 const TEXT = {
   pt: {
     locale: "pt-BR", theme: "Tema", light: "Tema claro", dark: "Tema escuro", about: "Sobre", aboutDev: "Sobre o desenvolvedor", kofi: "Apoie no Ko-Fi",
-    calendar: "Calendário", today: "Hoje", prev: "Mês anterior", next: "Próximo mês", letters: "Filtrar jogos por letra", all: "Todos",
+    calendar: "Calendário", today: "Hoje", prev: "Mês anterior", next: "Próximo mês", letters: "Filtrar jogos por letra", all: "Todos", sections: "Seções", showMore: "Mostrar mais jogos",
+    tabs: {now: "Bônus", special: "Especiais", soon: "Em breve", news: "Novidades"},
     now: "Bônus ativos agora", special: "Eventos especiais ativos", soon: "Em breve", news: "Novidades recentes",
     game: "Jogo", bonus: "Bônus", event: "Evento", deadline: "Prazo", period: "Período", source: "Fonte", newsCol: "Notícias",
     footer: "Eventos e novidades da Steam são buscados uma vez por dia. Eventos de fora da Steam foram pesquisados em 19/12/2026 e são adicionados à mão. Confirme no jogo antes de contar com o bônus.",
@@ -176,7 +246,7 @@ const TEXT = {
     firstEnd: d => "Primeiro término: " + d, firstStart: d => "Primeiro início: " + d,
     events: n => n + (n === 1 ? " evento" : " eventos"), specials: n => n + (n === 1 ? " evento especial" : " eventos especiais"),
     summary: n => n + (n === 1 ? " evento ativo" : " eventos ativos") + ". Horários no seu fuso.",
-    more: n => "+" + n + " mais", short: n => n + " ev.",
+    more: n => "+" + n + " mais",
     inLetter: l => l ? " em jogos com " + l + "." : ".",
     noNow: "Nenhum bônus ativo", noSpecial: "Nenhum evento especial ativo", noSoon: "Nenhum evento em breve", noDay: "Nenhum evento neste dia",
     noGame: l => "Nenhum jogo com " + l + ".", noNews: "Nenhuma novidade nos últimos 14 dias.", cites: "Cita 2x XP: ", stale: "Fonte indisponível na última busca.",
@@ -185,7 +255,8 @@ const TEXT = {
   },
   en: {
     locale: "en-US", theme: "Theme", light: "Light theme", dark: "Dark theme", about: "About", aboutDev: "About the developer", kofi: "Support on Ko-Fi",
-    calendar: "Calendar", today: "Today", prev: "Previous month", next: "Next month", letters: "Filter games by letter", all: "All",
+    calendar: "Calendar", today: "Today", prev: "Previous month", next: "Next month", letters: "Filter games by letter", all: "All", sections: "Sections", showMore: "Show more games",
+    tabs: {now: "Bonuses", special: "Specials", soon: "Soon", news: "News"},
     now: "Active bonuses", special: "Active special events", soon: "Coming soon", news: "Recent news",
     game: "Game", bonus: "Bonus", event: "Event", deadline: "Ends", period: "Dates", source: "Source", newsCol: "News",
     footer: "Steam events and news are fetched once a day. Events from outside Steam were researched on 12/19/2026 and are added by hand. Check in the game before counting on a bonus.",
@@ -195,7 +266,7 @@ const TEXT = {
     firstEnd: d => "First to end: " + d, firstStart: d => "First to start: " + d,
     events: n => n + (n === 1 ? " event" : " events"), specials: n => n + (n === 1 ? " special event" : " special events"),
     summary: n => n + (n === 1 ? " active event" : " active events") + ". Times are in your time zone.",
-    more: n => "+" + n + " more", short: n => n + " ev.",
+    more: n => "+" + n + " more",
     inLetter: l => l ? " for games under " + l + "." : ".",
     noNow: "No active bonuses", noSpecial: "No active special events", noSoon: "No upcoming events", noDay: "No events on this day",
     noGame: l => "No games under " + l + ".", noNews: "No news in the last 14 days.", cites: "Mentions 2x XP: ", stale: "Source unavailable in the last update.",
@@ -294,7 +365,7 @@ const fmt = (iso, dateOnly) => new Date(iso).toLocaleString(L("locale"), dateOnl
   : {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
 
 function row(e, active, showMult) {
-  const tr = el("tr"), game = el("th", "", e.game), when = el("td"), src = el("td"), a = el("a", "", L("viewSource"));
+  const tr = el("tr"), game = el("th", "", e.game), when = el("td", "d-when"), src = el("td", "d-src"), a = el("a", "", L("viewSource"));
   game.scope = "row";
   let text = active ? L("until", fmt(e.end, e.dateOnly)) : L("range", fmt(e.start, e.dateOnly), fmt(e.end, e.dateOnly));
   if (e.hideEnd) text = L(active ? "started" : "starts", fmt(e.start, e.dateOnly));
@@ -304,8 +375,8 @@ function row(e, active, showMult) {
   a.setAttribute("aria-label", L("viewSource") + ": " + e.game);
   src.append(a);
   tr.append(game);
-  if (showMult) tr.append(el("td", e.special ? "soft" : "mult", e.special ? L("specialTag") : ev(e.mult)));
-  tr.append(el("td", "", ev(e.bonus)), when, src);
+  if (showMult) tr.append(el("td", "d-mult " + (e.special ? "soft" : "mult"), e.special ? L("specialTag") : ev(e.mult)));
+  tr.append(el("td", "d-event", ev(e.bonus)), when, src);
   return tr;
 }
 // Jogo com mais de um evento na seção vira uma linha recolhível. OPEN guarda o que está aberto.
@@ -316,7 +387,7 @@ function groupRows(id, list, active) {
   return [...groups].flatMap(([game, events]) => {
     if (events.length === 1) return [row(events[0], active, showMult)];
     const key = id + "|" + game, rows = events.map(e => row(e, active, showMult));
-    const tr = el("tr", "group"), th = el("th"), b = el("button", "toggle", game), when = el("td");
+    const tr = el("tr", "group"), th = el("th"), b = el("button", "toggle", game), when = el("td", "d-when");
     const show = open => {
       b.setAttribute("aria-expanded", String(open));
       for (const r of rows) r.hidden = !open;
@@ -332,14 +403,14 @@ function groupRows(id, list, active) {
     tr.append(th);
     if (showMult) {
       const mults = [...new Set(events.filter(e => !e.special).map(e => ev(e.mult)))];
-      tr.append(el("td", mults.length ? "mult" : "soft", mults.join(", ") || L("specialTag")));
+      tr.append(el("td", "d-mult " + (mults.length ? "mult" : "soft"), mults.join(", ") || L("specialTag")));
     }
     const dated = active ? events.filter(e => !e.hideEnd) : events, field = active ? "end" : "start";
     if (dated.length) {
       const first = dated.reduce((a, e) => new Date(e[field]) < new Date(a[field]) ? e : a);
       when.append(el("div", "soft", L(active ? "firstEnd" : "firstStart", fmt(first[field], first.dateOnly))));
     }
-    tr.append(el("td", "soft", L("events", events.length)), when, el("td"));
+    tr.append(el("td", "d-event soft", L("events", events.length)), when, el("td", "d-src"));
     show(OPEN.has(key));
     return [tr, ...rows];
   });
@@ -350,6 +421,20 @@ function emptyRow(text) {
   tr.append(td);
   return tr;
 }
+// No celular só a seção da aba aberta aparece; no computador aparecem todas.
+let tab = "now";
+const COUNTS = {now: 0, special: 0, soon: 0, news: 0};
+function drawTabs() {
+  document.getElementById("tabs").replaceChildren(...Object.keys(COUNTS).map(id => {
+    const b = el("button", "", L("tabs")[id]);
+    b.type = "button";
+    b.append(el("span", "", String(COUNTS[id])));
+    b.setAttribute("aria-pressed", String(id === tab));
+    b.onclick = () => { tab = id; drawTabs(); document.querySelector("#tabs [aria-pressed=true]").focus(); };
+    return b;
+  }));
+  for (const id in COUNTS) document.getElementById("sec-" + id).classList.toggle("on", id === tab);
+}
 function render() {
   const t = Date.now(), s = e => +new Date(e.start), f = e => +new Date(e.end);
   const active = ALL.filter(e => s(e) <= t && t <= f(e));
@@ -358,11 +443,15 @@ function render() {
   const suffix = L("inLetter", letter);
   const fill = (id, list, active, empty) => document.getElementById(id).replaceChildren(
     ...(list.length ? groupRows(id, list, active) : [emptyRow(empty)]));
+  COUNTS.special = now.filter(e => e.special).length;
+  COUNTS.now = now.length - COUNTS.special;
+  COUNTS.soon = soon.length;
   fill("now", now.filter(e => !e.special), true, L("noNow") + suffix);
   fill("special", now.filter(e => e.special), true, L("noSpecial") + suffix);
   fill("soon", soon, false, L("noSoon") + suffix);
   document.getElementById("summary").textContent =
     L("summary", active.length);
+  drawTabs();
 }
 render();
 setInterval(render, 60000);
@@ -420,6 +509,7 @@ function drawCalendar() {
     b.type = "button";
     if (d.getMonth() !== calMonth.getMonth()) b.className += " out";
     if (+d === +dayStart(new Date())) b.className += " today";
+    if (list.some(e => !e.special)) b.className += " has-bonus";
     b.setAttribute("aria-pressed", String(+d === +calSelected));
     b.setAttribute("aria-label", d.toLocaleDateString(L("locale"), {day: "numeric", month: "long"}) + ", " + L("events", list.length));
     b.append(el("span", "num", String(d.getDate())));
@@ -427,7 +517,7 @@ function drawCalendar() {
     if (list.length) {
       const more = el("span", "more");
       if (list.length > 2) more.append(el("span", "long", L("more", list.length - 2)));
-      more.append(el("span", "short", L("short", list.length)));
+      more.append(el("span", "short", String(list.length)));
       b.append(more);
     }
     b.onclick = () => {
@@ -456,8 +546,13 @@ const gameKey = g => g.toLowerCase().replace(/\bonline\b|[^a-z0-9]/g, "");
 const near = (a, b) => Math.abs(new Date(a) - new Date(b)) <= 2 * 864e5;
 const sameEvent = (m, e) => gameKey(m.game) === gameKey(e.game) && !m.special === !e.special && near(m.start, e.start) && near(m.end, e.end);
 
+// Lista longa: mostra 40 jogos por vez.
+let newsLimit = 40;
 function renderNews() {
-  const list = NEWS.filter(inLetter).sort(byGame);
+  const all = NEWS.filter(inLetter).sort(byGame), list = all.slice(0, newsLimit);
+  COUNTS.news = all.length;
+  drawTabs();
+  document.getElementById("news-more").hidden = all.length <= newsLimit;
   document.getElementById("news").replaceChildren(...(list.length ? list.map(g => {
     const tr = el("tr", "news"), game = el("th", "", g.game), body = el("td");
     game.scope = "row";
@@ -485,6 +580,7 @@ function drawLetters() {
     b.setAttribute("aria-pressed", String(l === letter));
     b.onclick = () => {
       letter = l;
+      newsLimit = 40;
       for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
       render();
       renderNews();
@@ -518,6 +614,7 @@ async function loadNews() {
   showNewsInfo();
 }
 showNewsInfo();
+document.getElementById("news-more").onclick = () => { newsLimit += 40; renderNews(); };
 loadNews();
 
 // Botões do topo: tema, idioma e menu (?).
