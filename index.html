@@ -64,6 +64,12 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .letters button:disabled{opacity:.35;cursor:default}
 .letters button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600}
 @media(max-width:600px){.letters{flex-wrap:nowrap;overflow-x:auto}.letters button{flex:none;min-width:40px;height:40px}}
+.toggle{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.toggle::before{content:"▸";display:inline-block;width:1.1em;color:var(--hot)}
+.toggle[aria-expanded=true]::before{content:"▾"}
+.toggle:hover{color:var(--hot)}
+.toggle:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.child th{font-weight:400;color:var(--soft);padding-left:1.1em}
 @media(max-width:900px){.cal-wrap{grid-template-columns:minmax(0,1fr);gap:16px}#cal-day{border-left:0;padding-left:0}}
 @media(max-width:600px){main{padding:20px 16px}}
 </style>
@@ -122,13 +128,13 @@ const EVENTS = [
   {game:"Pokémon GO", mult:"1,5x", bonus:"XP de reides no Winter Holiday", start:"2026-12-22T10:00:00", end:"2026-12-28T20:00:00", url:"https://leekduck.com/events/winter-holiday-2026/"},
   {game:"Fallout 76", mult:"2x", bonus:"XP no fim de semana", start:"2026-12-24T00:00:00", end:"2026-12-28T23:59:59", dateOnly:true, note:"Calendário da comunidade, não oficial.", url:"https://nukaknights.com/events/6260987344018994/double-xp-weekend/"},
   {"game":"Fortnite","special":true,"bonus":"Winterfest: presentes e missões","start":"2026-12-17T00:00:00","end":"2027-01-08T23:59:59","dateOnly":true,"note":"Algumas fontes citam término em 07/01.","url":"https://fortnite.weirdgloop.org/w/Winterfest_2026"},
-  {"game":"Call of Duty: MW4 e Warzone","special":true,"bonus":"War on Christmas: passe de evento com ficha de 2x XP de 1 hora","start":"2026-12-02T00:00:00","end":"2027-01-05T23:59:59","dateOnly":true,"note":"Término não confirmado; outra fonte cita 31/12.","url":"https://callofduty.fandom.com/wiki/War_on_Christmas"},
+  {"game":"Call of Duty","special":true,"bonus":"War on Christmas (MW4 e Warzone): passe de evento com ficha de 2x XP de 1 hora","start":"2026-12-02T00:00:00","end":"2027-01-05T23:59:59","dateOnly":true,"note":"Término não confirmado; outra fonte cita 31/12.","url":"https://callofduty.fandom.com/wiki/War_on_Christmas"},
   {"game":"Overwatch","special":true,"bonus":"Winter Wanderland: desafios e cupons","start":"2026-12-08T00:00:00","end":"2027-01-04T23:59:59","dateOnly":true,"url":"https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/"},
   {"game":"Apex Legends","special":true,"bonus":"Winter Express: modo por tempo limitado","start":"2026-12-08T00:00:00","end":"2027-01-05T23:59:59","dateOnly":true,"url":"https://idcgames.com/en/apex-legends/news/winter-express-returns-to-apex-legends-for-a-festive-train-battle-2026-12-04-08-55-14392"},
   {"game":"Rocket League","special":true,"bonus":"Frosty Fest: itens grátis e Tactical Snow Day","start":"2026-12-14T00:00:00","end":"2027-01-04T23:59:59","dateOnly":true,"note":"Outra fonte cita término em 05/01.","url":"https://happygamer.com/rocket-league-frosty-fest-2026-196819/"},
   {"game":"Rainbow Six Siege","special":true,"bonus":"Freeze For All","start":"2026-12-15T00:00:00","end":"2027-01-05T23:59:59","dateOnly":true,"url":"https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates"},
   {"game":"World of Warcraft","special":true,"bonus":"Feast of Winter Veil: presentes a partir de 25/12","start":"2026-12-15T00:00:00","end":"2027-01-02T23:59:59","dateOnly":true,"note":"Termina durante o dia 02/01.","url":"https://parseacademy.com/events/winter-veil"},
-  {"game":"Final Fantasy XIV","special":true,"bonus":"Starlight Celebration: montaria de trenó","start":"2026-12-17T08:00:00Z","end":"2026-12-31T14:59:00Z","url":"https://thebigmmorpglist.com/mmo-news/article/ffxiv-starlight-celebration-2026-dates-rewards/"},
+  {"game":"FINAL FANTASY XIV Online","special":true,"bonus":"Starlight Celebration: montaria de trenó","start":"2026-12-17T08:00:00Z","end":"2026-12-31T14:59:00Z","url":"https://thebigmmorpglist.com/mmo-news/article/ffxiv-starlight-celebration-2026-dates-rewards/"},
   {"game":"EA Sports FC 27","special":true,"bonus":"Winter Wildcards","start":"2026-12-18T00:00:00","end":"2027-01-01T23:59:59","dateOnly":true,"url":"https://gamertagmythras.com/blog/gaming-events/holiday-in-game-events-2026"},
   {"game":"Dead by Daylight","mult":"2x","bonus":"Bloodpoints de ações do evento Bone Chill, com a oferenda Mistle Toes","start":"2026-12-08T00:00:00","end":"2027-01-05T23:59:59","dateOnly":true,"url":"https://www.theclick.gg/dead-by-daylight-bone-chill-2026/"},
   {"game":"Diablo IV","special":true,"bonus":"Midwinter Blight","start":"2026-12-22T18:00:00Z","end":"2027-01-05T18:00:00Z","url":"https://news.blizzard.com/en-us/article/24322563/brave-the-midwinter-blight"},
@@ -171,6 +177,42 @@ function row(e, active, showMult) {
   tr.append(el("td", "", e.bonus), when, src);
   return tr;
 }
+// Jogo com mais de um evento na seção vira uma linha recolhível. OPEN guarda o que está aberto.
+const OPEN = new Set();
+function groupRows(id, list, active) {
+  const showMult = id !== "special", groups = new Map();
+  for (const e of list) groups.set(e.game, [...(groups.get(e.game) ?? []), e]);
+  return [...groups].flatMap(([game, events]) => {
+    if (events.length === 1) return [row(events[0], active, showMult)];
+    const key = id + "|" + game, rows = events.map(e => row(e, active, showMult));
+    const tr = el("tr", "group"), th = el("th"), b = el("button", "toggle", game), when = el("td");
+    const show = open => {
+      b.setAttribute("aria-expanded", String(open));
+      for (const r of rows) r.hidden = !open;
+    };
+    for (const r of rows) r.className = "child";
+    b.type = "button";
+    b.onclick = () => {
+      if (!OPEN.delete(key)) OPEN.add(key);
+      show(OPEN.has(key));
+    };
+    th.scope = "row";
+    th.append(b);
+    tr.append(th);
+    if (showMult) {
+      const mults = [...new Set(events.filter(e => !e.special).map(e => e.mult))];
+      tr.append(el("td", mults.length ? "mult" : "soft", mults.join(", ") || "Especial"));
+    }
+    const dated = active ? events.filter(e => !e.hideEnd) : events, field = active ? "end" : "start";
+    if (dated.length) {
+      const first = dated.reduce((a, e) => new Date(e[field]) < new Date(a[field]) ? e : a);
+      when.append(el("div", "soft", (active ? "Primeiro término: " : "Primeiro início: ") + fmt(first[field], first.dateOnly)));
+    }
+    tr.append(el("td", "soft", events.length + " eventos"), when, el("td"));
+    show(OPEN.has(key));
+    return [tr, ...rows];
+  });
+}
 function emptyRow(text) {
   const tr = el("tr"), td = el("td", "soft", text);
   td.colSpan = 5;
@@ -184,7 +226,7 @@ function render() {
   const soon = ALL.filter(e => s(e) > t && inLetter(e)).sort((a, b) => byGame(a, b) || s(a) - s(b));
   const suffix = letter ? " em jogos com " + letter + "." : ".";
   const fill = (id, list, active, empty) => document.getElementById(id).replaceChildren(
-    ...(list.length ? list.map(e => row(e, active, id !== "special")) : [emptyRow(empty)]));
+    ...(list.length ? groupRows(id, list, active) : [emptyRow(empty)]));
   fill("now", now.filter(e => !e.special), true, "Nenhum bônus ativo" + suffix);
   fill("special", now.filter(e => e.special), true, "Nenhum evento especial ativo" + suffix);
   fill("soon", soon, false, "Nenhum evento em breve" + suffix);
