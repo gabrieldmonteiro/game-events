@@ -70,6 +70,8 @@ summary:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .toggle:hover{color:var(--hot)}
 .toggle:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 .child th{font-weight:400;color:var(--soft);padding-left:1.1em}
+.day-group summary{font-weight:400}
+#cal-day .day-group p{padding-left:1.1em}
 @media(max-width:900px){.cal-wrap{grid-template-columns:minmax(0,1fr);gap:16px}#cal-day{border-left:0;padding-left:0}}
 @media(max-width:600px){main{padding:20px 16px}}
 </style>
@@ -254,12 +256,26 @@ function showDay() {
     p.append(el("span", "soft", e.hideEnd ? " (término não divulgado)" : " (até " + fmt(e.end, e.dateOnly) + ")"));
     return p;
   };
+  // Jogo com mais de um evento no dia vira um grupo recolhível.
+  const lines = events => {
+    const groups = new Map();
+    for (const e of events) groups.set(e.game, [...(groups.get(e.game) ?? []), e]);
+    return [...groups].map(([game, items]) => {
+      if (items.length === 1) return line(items[0]);
+      const d = el("details", "day-group"), s = el("summary");
+      const mults = [...new Set(items.filter(e => !e.special).map(e => e.mult))];
+      if (mults.length) s.append(el("span", "tag", mults.join(", ") + " "));
+      s.append(el("strong", "", game), el("span", "soft", " (" + items.length + " eventos)"));
+      d.append(s, ...items.map(line));
+      return d;
+    });
+  };
   const bonus = list.filter(e => !e.special), special = list.filter(e => e.special);
-  box.replaceChildren(el("h3", "", calSelected.toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long"})), ...bonus.map(line));
+  box.replaceChildren(el("h3", "", calSelected.toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long"})), ...lines(bonus));
   if (special.length) {
     const d = el("details");
     d.open = !bonus.length;
-    d.append(el("summary", "", special.length + (special.length === 1 ? " evento especial" : " eventos especiais")), ...special.map(line));
+    d.append(el("summary", "", special.length + (special.length === 1 ? " evento especial" : " eventos especiais")), ...lines(special));
     box.append(d);
   }
   if (!list.length) box.append(el("p", "soft", "Nenhum evento neste dia" + (letter ? " em jogos com " + letter + "." : ".")));
