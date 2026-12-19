@@ -118,7 +118,7 @@ h1{font-size:clamp(1rem,5.2vw,1.45rem);margin:0;white-space:nowrap}
 .letters button{min-width:44px;height:44px}
 .cal-wrap{margin-top:16px}
 .cal-head{flex-wrap:nowrap}
-#cal-title,.sec h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cal-title,.sec h2{display:none}
 #cal-month{font-size:1.15rem;font-weight:700}
 .cal-head button{height:44px;min-width:44px}
 .day{min-height:52px;justify-content:center;gap:0}
@@ -157,6 +157,8 @@ tbody th{grid-column:1;grid-row:1}
 #news-more{width:100%}
 }
 @media(max-width:345px){.seg button{width:32px}.tools{gap:4px}}
+@media(min-width:601px){.sec.shut>:not(h2),.shut .cal,.shut #cal-day,.shut .cal-head>:not(h2){display:none}}
+.cal-head .toggle{border:0;height:auto;min-width:0;padding:0}
 </style>
 </head>
 <body>
@@ -188,7 +190,7 @@ tbody th{grid-column:1;grid-row:1}
 <section class="cal-wrap" aria-labelledby="cal-title">
 <div>
 <div class="cal-head">
-<h2 id="cal-title" data-i18n="calendar">Calendário</h2>
+<h2 id="cal-title"><button type="button" class="toggle" data-section="calendar" data-i18n="calendar" aria-expanded="true">Calendário</button></h2>
 <span id="cal-month" aria-live="polite"></span>
 <button type="button" id="cal-prev" data-i18n-aria="prev" aria-label="Mês anterior">‹</button>
 <button type="button" id="cal-today" data-i18n="today">Hoje</button>
@@ -200,28 +202,28 @@ tbody th{grid-column:1;grid-row:1}
 </section>
 <nav class="tabs" id="tabs" data-i18n-aria="sections" aria-label="Seções"></nav>
 <section class="sec" id="sec-now">
-<h2 data-i18n="now">Bônus ativos agora</h2>
+<h2><button type="button" class="toggle" data-section="now" data-i18n="now" aria-expanded="true">Bônus ativos agora</button></h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" class="c-mult" data-i18n="bonus">Bônus</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="deadline">Prazo</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="now"></tbody>
 </table></div>
 </section>
 <section class="sec" id="sec-special">
-<h2 data-i18n="special">Eventos especiais ativos</h2>
+<h2><button type="button" class="toggle" data-section="special" data-i18n="special" aria-expanded="true">Eventos especiais ativos</button></h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="deadline">Prazo</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="special"></tbody>
 </table></div>
 </section>
 <section class="sec" id="sec-soon">
-<h2 data-i18n="soon">Em breve</h2>
+<h2><button type="button" class="toggle" data-section="soon" data-i18n="soon" aria-expanded="true">Em breve</button></h2>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" class="c-mult" data-i18n="bonus">Bônus</th><th scope="col" data-i18n="event">Evento</th><th scope="col" class="c-when" data-i18n="period">Período</th><th scope="col" class="c-src" data-i18n="source">Fonte</th></tr></thead>
 <tbody id="soon"></tbody>
 </table></div>
 </section>
 <section class="sec" id="sec-news">
-<h2 data-i18n="news">Novidades recentes</h2>
+<h2><button type="button" class="toggle" data-section="news" data-i18n="news" aria-expanded="true">Novidades recentes</button></h2>
 <p class="soft" id="news-info">Carregando novidades…</p>
 <div class="table"><table>
 <thead><tr><th scope="col" class="c-game" data-i18n="game">Jogo</th><th scope="col" data-i18n="newsCol">Notícias</th></tr></thead>
@@ -249,7 +251,7 @@ const TEXT = {
     more: n => "+" + n + " mais",
     inLetter: l => l ? " em jogos com " + l + "." : ".",
     noNow: "Nenhum bônus ativo", noSpecial: "Nenhum evento especial ativo", noSoon: "Nenhum evento em breve", noDay: "Nenhum evento neste dia",
-    noGame: l => "Nenhum jogo com " + l + ".", noNews: "Nenhuma novidade nos últimos 14 dias.", cites: "Cita 2x XP: ", stale: "Fonte indisponível na última busca.",
+    noGame: l => "Nenhum jogo com " + l + ".", newsCount: n => n + " novidades", noNews: "Nenhuma novidade nos últimos 14 dias.", cites: "Cita 2x XP: ", stale: "Fonte indisponível na última busca.",
     newsLoading: "Carregando novidades…", newsError: "Não foi possível carregar as novidades agora.",
     newsInfo: (n, d) => n + " jogos acompanhados: os mais jogados da Steam e outros. Busca feita em " + d + ". Confira as datas na notícia."
   },
@@ -268,7 +270,7 @@ const TEXT = {
     more: n => "+" + n + " more",
     inLetter: l => l ? " for games under " + l + "." : ".",
     noNow: "No active bonuses", noSpecial: "No active special events", noSoon: "No upcoming events", noDay: "No events on this day",
-    noGame: l => "No games under " + l + ".", noNews: "No news in the last 14 days.", cites: "Mentions 2x XP: ", stale: "Source unavailable in the last update.",
+    noGame: l => "No games under " + l + ".", newsCount: n => n + " posts", noNews: "No news in the last 14 days.", cites: "Mentions 2x XP: ", stale: "Source unavailable in the last update.",
     newsLoading: "Loading news…", newsError: "News could not be loaded right now.",
     newsInfo: (n, d) => n + " games tracked: the most played on Steam and others. Last update: " + d + ". Check the dates in each post."
   }
@@ -553,7 +555,7 @@ function renderNews() {
   drawTabs();
   document.getElementById("news-more").hidden = all.length <= newsLimit;
   document.getElementById("news").replaceChildren(...(list.length ? list.map(g => {
-    const tr = el("tr", "news"), game = el("th", "", g.game), body = el("td");
+    const many = g.items.length > 1, tr = el("tr", "news"), game = el("th", "", many ? "" : g.game), body = el("td"), box = el("div");
     game.scope = "row";
     if (!g.items.length) body.append(el("p", "soft", L("noNews")));
     for (const n of g.items) {
@@ -563,7 +565,26 @@ function renderNews() {
       if (n.bonus) p.append(el("span", "tag", L("cites")));
       p.append(a);
       if (n.date) p.append(el("span", "soft", " " + fmt(n.date, true)));
-      body.append(p);
+      box.append(p);
+    }
+    body.append(box);
+    if (many) {
+      const key = "news|" + g.game, b = el("button", "toggle", g.game), count = el("p", "soft");
+      if (g.items.some(n => n.bonus)) count.append(el("span", "tag", L("cites").replace(/:\s*$/, "") + " "));
+      count.append(el("span", "", L("newsCount", g.items.length)));
+      const show = open => {
+        b.setAttribute("aria-expanded", String(open));
+        box.hidden = !open;
+        count.hidden = open;
+      };
+      b.type = "button";
+      b.onclick = () => {
+        if (!OPEN.delete(key)) OPEN.add(key);
+        show(OPEN.has(key));
+      };
+      game.append(b);
+      body.prepend(count);
+      show(OPEN.has(key));
     }
     if (g.stale) body.append(el("p", "soft", L("stale")));
     tr.append(game, body);
@@ -637,6 +658,20 @@ for (const b of document.querySelectorAll("[data-set-lang]")) b.onclick = () => 
   drawCalendar();
   showNewsInfo();
 };
+// Títulos recolhem a seção no computador; no celular as abas fazem esse papel.
+const SHUT = new Set((saved("shut") || "").split(",").filter(Boolean));
+for (const b of document.querySelectorAll("[data-section]")) {
+  const id = b.dataset.section, show = () => {
+    b.setAttribute("aria-expanded", String(!SHUT.has(id)));
+    b.closest("section").classList.toggle("shut", SHUT.has(id));
+  };
+  b.onclick = () => {
+    if (!SHUT.delete(id)) SHUT.add(id);
+    save("shut", [...SHUT].join(","));
+    show();
+  };
+  show();
+}
 const aboutBtn = document.getElementById("btn-about"), about = document.getElementById("about");
 const showAbout = open => { about.hidden = !open; aboutBtn.setAttribute("aria-expanded", String(open)); };
 aboutBtn.onclick = () => showAbout(about.hidden);
