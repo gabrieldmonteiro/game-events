@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:38:07.325Z",
+ "updated": "2026-12-28T21:49:47.751Z",
  "games": [
   {
    "game": "007 First Light",
@@ -179,7 +179,14 @@
   {
    "game": "Among Us",
    "appid": 945360,
-   "items": []
+   "items": [
+    {
+     "title": "Happy Bean Year 2026!",
+     "date": "2026-12-28T18:00:38.000Z",
+     "url": "https://store.steampowered.com/news/app/945360/view/706665159038337032",
+     "bonus": false
+    }
+   ]
   },
   {
    "game": "Aniimo",
@@ -566,6 +573,12 @@
    "appid": 1812450,
    "items": [
     {
+     "title": "Caravans, Roads & Farming - Meet the Bellwright Devs Part 3",
+     "date": "2026-12-28T19:25:34.000Z",
+     "url": "https://store.steampowered.com/news/app/1812450/view/697658505892463124",
+     "bonus": false
+    },
+    {
      "title": "Your Horse - Meet the Bellwright Devs Part 2",
      "date": "2026-12-23T15:52:47.000Z",
      "url": "https://store.steampowered.com/news/app/1812450/view/697658505892463111",
@@ -575,12 +588,6 @@
      "title": "Riding and Mounted Combat - Meet the Bellwright Devs Part 1",
      "date": "2026-12-18T15:58:12.000Z",
      "url": "https://store.steampowered.com/news/app/1812450/view/697658505892463107",
-     "bonus": false
-    },
-    {
-     "title": "Hotfix [December 14]",
-     "date": "2026-12-14T13:12:23.000Z",
-     "url": "https://store.steampowered.com/news/app/1812450/view/687524885344289671",
      "bonus": false
     }
    ]
@@ -680,30 +687,6 @@
    "items": []
   },
   {
-   "game": "Blue Archive",
-   "appid": 3557620,
-   "items": [
-    {
-     "title": "Christmas Celebration Special Coupon Notice!",
-     "date": "2026-12-25T01:00:07.000Z",
-     "url": "https://store.steampowered.com/news/app/3557620/view/204514440888975864",
-     "bonus": false
-    },
-    {
-     "title": "Your Christmas Gift Is Here! Special Christmas Celebration On-Time Gift!",
-     "date": "2026-12-24T01:00:54.000Z",
-     "url": "https://store.steampowered.com/news/app/3557620/view/204514440888976677",
-     "bonus": false
-    },
-    {
-     "title": "Notice of Changes to Nexon's Privacy Policy",
-     "date": "2026-12-23T03:00:02.000Z",
-     "url": "https://store.steampowered.com/news/app/3557620/view/204514440888977396",
-     "bonus": false
-    }
-   ]
-  },
-  {
    "game": "Bodycam",
    "appid": 2406770,
    "items": [
@@ -725,6 +708,36 @@
    "game": "Bongo Cat",
    "appid": 3419430,
    "items": []
+  },
+  {
+   "game": "Bongo Waifu",
+   "appid": 3861430,
+   "items": [
+    {
+     "title": "2026 Christmas Event Kicks Off",
+     "date": "2026-12-21T08:16:37.000Z",
+     "url": "https://store.steampowered.com/news/app/3861430/view/762960796751758659",
+     "bonus": false
+    },
+    {
+     "title": "v1.3.016",
+     "date": "2026-12-17T16:10:21.000Z",
+     "url": "https://store.steampowered.com/news/app/3861430/view/762960796751757705",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Borderlands 2",
+   "appid": 49520,
+   "items": [
+    {
+     "title": "Winter Deals on the Best of 2K!",
+     "date": "2026-12-17T18:01:11.000Z",
+     "url": "https://store.steampowered.com/news/app/49520/view/694280806181372053",
+     "bonus": false
+    }
+   ]
   },
   {
    "game": "Borderlands 4",
@@ -760,6 +773,12 @@
    "appid": 1604270,
    "items": [
     {
+     "title": "BA × FACEIT TOURNAMENT - CHAMPIONS CROWNED!",
+     "date": "2026-12-28T13:17:36.000Z",
+     "url": "https://store.steampowered.com/news/app/1604270/view/391413824907906058",
+     "bonus": false
+    },
+    {
      "title": "BA × FACEIT: THE GRAND FINALS ARE HERE!",
      "date": "2026-12-26T10:00:48.000Z",
      "url": "https://store.steampowered.com/news/app/1604270/view/391413824907905811",
@@ -769,12 +788,6 @@
      "title": "Hotfix on December 21 - 1.5.0.2",
      "date": "2026-12-21T13:52:57.000Z",
      "url": "https://store.steampowered.com/news/app/1604270/view/391413824907903468",
-     "bonus": false
-    },
-    {
-     "title": "BA × EFT — Save 10% on the Bundle",
-     "date": "2026-12-18T13:10:56.000Z",
-     "url": "https://store.steampowered.com/news/app/1604270/view/391413824907903497",
      "bonus": false
     }
    ]
@@ -887,28 +900,9 @@
    ]
   },
   {
-   "game": "Chained Together",
-   "appid": 2567870,
-   "items": [
-    {
-     "title": "Chained Together Hotfix #1.12.15",
-     "date": "2026-12-21T15:03:26.000Z",
-     "url": "https://store.steampowered.com/news/app/2567870/view/374525325788316217",
-     "bonus": false
-    },
-    {
-     "title": "Brace the Biting Chill with the Frostfire Fortune Pack",
-     "date": "2026-12-16T10:16:02.000Z",
-     "url": "https://store.steampowered.com/news/app/2567870/view/719049969795862127",
-     "bonus": false
-    },
-    {
-     "title": "Begin Your Climb Up the Corporate Ladder – Available Now!",
-     "date": "2026-12-16T10:15:57.000Z",
-     "url": "https://store.steampowered.com/news/app/2567870/view/719049969795862121",
-     "bonus": false
-    }
-   ]
+   "game": "Chivalry 2",
+   "appid": 1824220,
+   "items": []
   },
   {
    "game": "Cities: Skylines",
@@ -944,6 +938,18 @@
    "game": "Clair Obscur: Expedition 33",
    "appid": 1903340,
    "items": []
+  },
+  {
+   "game": "Company of Heroes 2",
+   "appid": 231430,
+   "items": [
+    {
+     "title": "Company of Heroes – Definitive Edition Launching February 11, 2027!",
+     "date": "2026-12-17T12:08:19.000Z",
+     "url": "https://store.steampowered.com/news/app/231430/view/712295204690854400",
+     "bonus": false
+    }
+   ]
   },
   {
    "game": "Company of Heroes 3",
@@ -1125,6 +1131,11 @@
    "items": []
   },
   {
+   "game": "DARK SOULS II: Scholar of the First Sin",
+   "appid": 335300,
+   "items": []
+  },
+  {
    "game": "DARK SOULS III",
    "appid": 374320,
    "items": []
@@ -1132,11 +1143,6 @@
   {
    "game": "DARK SOULS: REMASTERED",
    "appid": 570940,
-   "items": []
-  },
-  {
-   "game": "Darkest Dungeon",
-   "appid": 262060,
    "items": []
   },
   {
@@ -1171,12 +1177,6 @@
      "date": "2026-12-17T18:05:56.000Z",
      "url": "https://store.steampowered.com/news/app/221100/view/680770007290872385",
      "bonus": false
-    },
-    {
-     "title": "DayZ Christmas 2026",
-     "date": "2026-12-14T13:23:17.000Z",
-     "url": "https://store.steampowered.com/news/app/221100/view/712294570355853252",
-     "bonus": false
     }
    ]
   },
@@ -1194,18 +1194,6 @@
      "title": "Live Balance Update | December 17, 2026",
      "date": "2026-12-17T15:02:46.000Z",
      "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "DEATH STRANDING 2: ON THE BEACH",
-   "appid": 3280350,
-   "items": [
-    {
-     "title": "DEATH STRANDING 2 has been nominated for the “Just Five More Minutes“ Award",
-     "date": "2026-12-25T06:16:10.000Z",
-     "url": "https://store.steampowered.com/news/app/3280350/view/204514440888977788",
      "bonus": false
     }
    ]
@@ -1233,15 +1221,15 @@
    "appid": 2507950,
    "items": [
     {
-     "title": "New Year's Fireworks Prep Underway, Ahsarah Essence Skin Draw Live!",
-     "date": "2026-12-23T12:00:30.000Z",
-     "url": "https://store.steampowered.com/news/app/2507950/view/670637001287928240",
+     "title": "G.T.I. Security |  Notice of penalties for violations",
+     "date": "2026-12-28T09:24:15.000Z",
+     "url": "https://store.steampowered.com/news/app/2507950/view/670637001287929406",
      "bonus": false
     },
     {
-     "title": "G.T.I. Security |  Notice of penalties for violations",
-     "date": "2026-12-21T09:20:24.000Z",
-     "url": "https://store.steampowered.com/news/app/2507950/view/670637001287927237",
+     "title": "New Year's Fireworks Prep Underway, Ahsarah Essence Skin Draw Live!",
+     "date": "2026-12-23T12:00:30.000Z",
+     "url": "https://store.steampowered.com/news/app/2507950/view/670637001287928240",
      "bonus": false
     },
     {
@@ -1251,6 +1239,11 @@
      "bonus": false
     }
    ]
+  },
+  {
+   "game": "DELTARUNE",
+   "appid": 1671210,
+   "items": []
   },
   {
    "game": "Desktop Mate",
@@ -1313,6 +1306,11 @@
      "bonus": false
     }
    ]
+  },
+  {
+   "game": "Disco Elysium - The Final Cut",
+   "appid": 632470,
+   "items": []
   },
   {
    "game": "Disney Dreamlight Valley",
@@ -1484,11 +1482,6 @@
    ]
   },
   {
-   "game": "Dyson Sphere Program",
-   "appid": 1366540,
-   "items": []
-  },
-  {
    "game": "EA SPORTS FC 26",
    "appid": 3405690,
    "items": []
@@ -1497,6 +1490,12 @@
    "game": "eFootball",
    "appid": 1665460,
    "items": [
+    {
+     "title": "Epic: Piemonte BN",
+     "date": "2026-12-28T07:18:19.000Z",
+     "url": "https://store.steampowered.com/news/app/1665460/view/756205396310363209",
+     "bonus": false
+    },
     {
      "title": "Epic: European Clubs Attackers",
      "date": "2026-12-22T09:45:46.000Z",
@@ -1551,6 +1550,12 @@
    "appid": 2051620,
    "items": [
     {
+     "title": "Update 0.7.7.74",
+     "date": "2026-12-28T14:26:25.000Z",
+     "url": "https://store.steampowered.com/news/app/2051620/view/381280725229374487",
+     "bonus": false
+    },
+    {
      "title": "Update 0.7.7.72",
      "date": "2026-12-24T13:22:42.000Z",
      "url": "https://store.steampowered.com/news/app/2051620/view/381280725229373625",
@@ -1560,12 +1565,6 @@
      "title": "Happy Holidays, commanders!",
      "date": "2026-12-24T12:26:41.000Z",
      "url": "https://store.steampowered.com/news/app/2051620/view/381280725229373664",
-     "bonus": false
-    },
-    {
-     "title": "From snowy mountains to the beach",
-     "date": "2026-12-23T13:33:22.000Z",
-     "url": "https://store.steampowered.com/news/app/2051620/view/381280725229373396",
      "bonus": false
     }
    ]
@@ -1635,21 +1634,21 @@
    "appid": 1049590,
    "items": [
     {
-     "title": "[Lumia Dev Journal] A Letter from the Creative Director",
-     "date": "2026-12-24T12:22:07.000Z",
-     "url": "https://store.steampowered.com/news/app/1049590/view/448834719639931232",
+     "title": "ER Emotes Bundles Back in the Store and Refund Details",
+     "date": "2026-12-28T09:21:04.000Z",
+     "url": "https://store.steampowered.com/news/app/1049590/view/448834719639931909",
      "bonus": false
     },
     {
-     "title": "Holiday Special Login Event!",
-     "date": "2026-12-24T09:00:18.000Z",
-     "url": "https://store.steampowered.com/news/app/1049590/view/448834719639931012",
+     "title": "ER Emotes Bundles Temporarily Removed from the Store",
+     "date": "2026-12-28T07:41:03.000Z",
+     "url": "https://store.steampowered.com/news/app/1049590/view/448834719639931907",
      "bonus": false
     },
     {
-     "title": "Eternal Return X DJMAX RESPECT V Collab Now Live!",
-     "date": "2026-12-24T00:41:19.000Z",
-     "url": "https://store.steampowered.com/news/app/1049590/view/680768739393667644",
+     "title": "Matchmaking Adjustments",
+     "date": "2026-12-28T05:40:14.000Z",
+     "url": "https://store.steampowered.com/news/app/1049590/view/448834719639931889",
      "bonus": false
     }
    ]
@@ -1704,12 +1703,6 @@
      "title": "Tinto Talks 136 - Building Orders",
      "date": "2026-12-16T16:24:05.000Z",
      "url": "https://store.steampowered.com/news/app/3450310/view/671762808035082497",
-     "bonus": false
-    },
-    {
-     "title": "Happy Holidays from Paradox Tinto!",
-     "date": "2026-12-14T18:13:46.000Z",
-     "url": "https://store.steampowered.com/news/app/3450310/view/729183157176239966",
      "bonus": false
     }
    ]
@@ -1966,25 +1959,25 @@
    ]
   },
   {
-   "game": "Frostpunk",
-   "appid": 323190,
+   "game": "Gamble With Your Friends",
+   "appid": 3892270,
    "items": [
     {
-     "title": "Happy Holidays and Plans for 2027",
-     "date": "2026-12-24T11:00:24.000Z",
-     "url": "https://store.steampowered.com/news/app/323190/view/296838234821886448",
+     "title": "VOTE FOR US FOR THE STEAM AWARDS 2026!",
+     "date": "2026-12-27T17:38:22.000Z",
+     "url": "https://store.steampowered.com/news/app/3892270/view/618845604788833400",
      "bonus": false
     }
    ]
   },
   {
-   "game": "Gamble With Your Friends",
-   "appid": 3892270,
+   "game": "Garry's Mod",
+   "appid": 4000,
    "items": []
   },
   {
-   "game": "Garry's Mod",
-   "appid": 4000,
+   "game": "GeoGuessr Steam Edition",
+   "appid": 3478870,
    "items": []
   },
   {
@@ -2034,16 +2027,14 @@
    "items": []
   },
   {
+   "game": "Golf With Your Friends",
+   "appid": 431240,
+   "items": []
+  },
+  {
    "game": "Goose Goose Duck",
    "appid": 1568590,
-   "items": [
-    {
-     "title": "v4.13 - The Upstairs",
-     "date": "2026-12-14T19:24:19.000Z",
-     "url": "https://store.steampowered.com/news/app/1568590/view/681894639300511229",
-     "bonus": false
-    }
-   ]
+   "items": []
   },
   {
    "game": "Gothic 1 Remake",
@@ -2071,30 +2062,6 @@
    "game": "Grand Theft Auto V Legacy",
    "appid": 271590,
    "items": []
-  },
-  {
-   "game": "GrandChase",
-   "appid": 985810,
-   "items": [
-    {
-     "title": "☕Tomo's Teatime(◡‿◡) #35 — Easing Repetitive Play, and the January 6 Update",
-     "date": "2026-12-24T10:00:18.000Z",
-     "url": "https://store.steampowered.com/news/app/985810/view/485989418668132502",
-     "bonus": false
-    },
-    {
-     "title": "[Announcement] Seal Breaker Coordi Encore Event: 2026. 12. 23",
-     "date": "2026-12-23T06:16:23.000Z",
-     "url": "https://store.steampowered.com/news/app/985810/view/485989418668132245",
-     "bonus": false
-    },
-    {
-     "title": "[Announcement] Sanctions for Violation of Operating Policies: 2026. 12. 23",
-     "date": "2026-12-23T06:00:11.000Z",
-     "url": "https://store.steampowered.com/news/app/985810/view/485989418668132247",
-     "bonus": false
-    }
-   ]
   },
   {
    "game": "Gray Zone Warfare",
@@ -2197,6 +2164,11 @@
    ]
   },
   {
+   "game": "Half-Life 2",
+   "appid": 220,
+   "items": []
+  },
+  {
    "game": "Halo: The Master Chief Collection",
    "appid": 976730,
    "items": []
@@ -2251,12 +2223,6 @@
      "title": "Update 22 | Armor Changes Info",
      "date": "2026-12-16T15:22:49.000Z",
      "url": "https://store.steampowered.com/news/app/686810/view/670636908128240140",
-     "bonus": false
-    },
-    {
-     "title": "Update 22 | Full Changelog | Live Now",
-     "date": "2026-12-14T11:00:55.000Z",
-     "url": "https://store.steampowered.com/news/app/686810/view/686398872497423584",
      "bonus": false
     }
    ]
@@ -2353,23 +2319,12 @@
      "date": "2026-12-23T03:56:55.000Z",
      "url": "https://store.steampowered.com/news/app/1030300/view/272068436871350200",
      "bonus": false
-    },
-    {
-     "title": "Patch Version 1.1.33404 Now Live",
-     "date": "2026-12-14T08:45:30.000Z",
-     "url": "https://store.steampowered.com/news/app/1030300/view/679643473055319888",
-     "bonus": false
     }
    ]
   },
   {
    "game": "Horizon Forbidden West Complete Edition",
    "appid": 2420110,
-   "items": []
-  },
-  {
-   "game": "House Flipper",
-   "appid": 613100,
    "items": []
   },
   {
@@ -2469,12 +2424,6 @@
      "date": "2026-12-18T22:57:24.000Z",
      "url": "https://store.steampowered.com/news/app/1476970/view/373399425881473618",
      "bonus": false
-    },
-    {
-     "title": "MINING EXPANSION (New Content)",
-     "date": "2026-12-13T20:25:20.000Z",
-     "url": "https://store.steampowered.com/news/app/1476970/view/669510373894784596",
-     "bonus": false
     }
    ]
   },
@@ -2503,6 +2452,30 @@
    ]
   },
   {
+   "game": "Isekai: Waifu Overlord",
+   "appid": 3850550,
+   "items": [
+    {
+     "title": "Meet Polly - The Gift Workshop Owner! 🎁🎄",
+     "date": "2026-12-24T15:00:37.000Z",
+     "url": "https://store.steampowered.com/news/app/3850550/view/617719704881989897",
+     "bonus": false
+    },
+    {
+     "title": "🎄 Isekai: Waifu Overlord — New Year DLC is here! 🎄",
+     "date": "2026-12-18T12:30:50.000Z",
+     "url": "https://store.steampowered.com/news/app/3850550/view/617719704881988129",
+     "bonus": false
+    },
+    {
+     "title": "PvE Event: Mary Hell, the Joy Stealer, Is Now in the Game! 🎄😈",
+     "date": "2026-12-17T15:00:22.000Z",
+     "url": "https://store.steampowered.com/news/app/3850550/view/617719704881987658",
+     "bonus": false
+    }
+   ]
+  },
+  {
    "game": "It Takes Two",
    "appid": 1426210,
    "items": []
@@ -2515,12 +2488,6 @@
      "title": "Jurassic World Evolution 3 | Update 1.6.4",
      "date": "2026-12-17T10:13:43.000Z",
      "url": "https://store.steampowered.com/news/app/2958130/view/759583093144158336",
-     "bonus": false
-    },
-    {
-     "title": "Jurassic World Evolution 3 | Update 1.6.3",
-     "date": "2026-12-14T11:04:46.000Z",
-     "url": "https://store.steampowered.com/news/app/2958130/view/677391786182707052",
      "bonus": false
     }
    ]
@@ -2545,6 +2512,11 @@
   {
    "game": "Kerbal Space Program",
    "appid": 220200,
+   "items": []
+  },
+  {
+   "game": "Killing Floor 2",
+   "appid": 232090,
    "items": []
   },
   {
@@ -2638,6 +2610,12 @@
    "appid": 1973530,
    "items": [
     {
+     "title": "2026, Dec. 31st Scheduled Update Notice",
+     "date": "2026-12-28T08:59:10.000Z",
+     "url": "https://store.steampowered.com/news/app/1973530/view/370021728263343191",
+     "bonus": false
+    },
+    {
      "title": "[Limbus Company - Teaser] Chapter 10.5 -Raindrops Keep Falling on My Head",
      "date": "2026-12-25T08:59:31.000Z",
      "url": "https://store.steampowered.com/news/app/1973530/view/370021728263342423",
@@ -2648,19 +2626,8 @@
      "date": "2026-12-21T09:29:55.000Z",
      "url": "https://store.steampowered.com/news/app/1973530/view/370021728263341432",
      "bonus": false
-    },
-    {
-     "title": "2026, Dec. 24th Scheduled Update Notice",
-     "date": "2026-12-21T09:14:55.000Z",
-     "url": "https://store.steampowered.com/news/app/1973530/view/370021728263341424",
-     "bonus": false
     }
    ]
-  },
-  {
-   "game": "Live Wallpaper",
-   "appid": 4056970,
-   "items": []
   },
   {
    "game": "Lossless Scaling",
@@ -2794,6 +2761,11 @@
    ]
   },
   {
+   "game": "MARVEL SNAP",
+   "appid": 1997040,
+   "items": []
+  },
+  {
    "game": "Marvel's Spider-Man 2",
    "appid": 2651280,
    "items": []
@@ -2852,12 +2824,6 @@
      "date": "2026-12-16T05:24:12.000Z",
      "url": "https://store.steampowered.com/news/app/3218350/view/711169304784011447",
      "bonus": false
-    },
-    {
-     "title": "What we’ve learned so far in Early Access, and what’s coming next!",
-     "date": "2026-12-14T16:08:56.000Z",
-     "url": "https://store.steampowered.com/news/app/3218350/view/676265773337937907",
-     "bonus": false
     }
    ]
   },
@@ -2876,12 +2842,6 @@
      "date": "2026-12-20T22:38:16.000Z",
      "url": "https://store.steampowered.com/news/app/686060/view/562550611789218918",
      "bonus": false
-    },
-    {
-     "title": "Mewgenics Butch Jobs Beta 1.2.21726 patch notes",
-     "date": "2026-12-14T18:41:31.000Z",
-     "url": "https://store.steampowered.com/news/app/686060/view/687524885344290634",
-     "bonus": false
     }
    ]
   },
@@ -2893,6 +2853,11 @@
   {
    "game": "Microsoft Flight Simulator 2024",
    "appid": 2537590,
+   "items": []
+  },
+  {
+   "game": "Middle-earth: Shadow of War",
+   "appid": 356190,
    "items": []
   },
   {
@@ -2945,6 +2910,11 @@
    "items": []
   },
   {
+   "game": "MX Bikes",
+   "appid": 655500,
+   "items": []
+  },
+  {
    "game": "MY HERO ULTRA RUMBLE",
    "appid": 1607250,
    "items": []
@@ -2982,30 +2952,6 @@
    "game": "Need for Speed Heat",
    "appid": 1222680,
    "items": []
-  },
-  {
-   "game": "Nioh 3",
-   "appid": 3681010,
-   "items": [
-    {
-     "title": "Nioh 3 Ver. 3.01.01 Update",
-     "date": "2026-12-25T07:02:23.000Z",
-     "url": "https://store.steampowered.com/news/app/3681010/view/661629802033186860",
-     "bonus": false
-    },
-    {
-     "title": "Nioh 3 Ver. 3.00.02 Update",
-     "date": "2026-12-18T02:00:29.000Z",
-     "url": "https://store.steampowered.com/news/app/3681010/view/661629802033184888",
-     "bonus": false
-    },
-    {
-     "title": "Vote Us for the Steam Awards!",
-     "date": "2026-12-17T18:02:40.000Z",
-     "url": "https://store.steampowered.com/news/app/3681010/view/716797536413682911",
-     "bonus": false
-    }
-   ]
   },
   {
    "game": "No Man's Sky",
@@ -3065,21 +3011,21 @@
    "appid": 2139460,
    "items": [
     {
+     "title": "3.2.3 Bug Fixes (December 28)",
+     "date": "2026-12-28T11:23:33.000Z",
+     "url": "https://store.steampowered.com/news/app/2139460/view/233787838991174602",
+     "bonus": false
+    },
+    {
+     "title": "Dev Blog | Custom Servers: December Update Coming Soon",
+     "date": "2026-12-28T09:10:14.000Z",
+     "url": "https://store.steampowered.com/news/app/2139460/view/233787838991174579",
+     "bonus": false
+    },
+    {
      "title": "Dev Blog | December Combat Balance Adjustments",
      "date": "2026-12-26T02:00:23.000Z",
      "url": "https://store.steampowered.com/news/app/2139460/view/233787838991173981",
-     "bonus": false
-    },
-    {
-     "title": "3.2.3 Bug Fixes (December 24)",
-     "date": "2026-12-24T09:46:40.000Z",
-     "url": "https://store.steampowered.com/news/app/2139460/view/233787838991173822",
-     "bonus": false
-    },
-    {
-     "title": "3.2.3 Bug Fixes (December 23)",
-     "date": "2026-12-23T06:57:51.000Z",
-     "url": "https://store.steampowered.com/news/app/2139460/view/233787838991173576",
      "bonus": false
     }
    ]
@@ -3109,11 +3055,6 @@
    ]
   },
   {
-   "game": "Overcooked! 2",
-   "appid": 728880,
-   "items": []
-  },
-  {
    "game": "Overwatch",
    "appid": 2357570,
    "items": []
@@ -3121,14 +3062,7 @@
   {
    "game": "OVR Advanced Settings",
    "appid": 1009850,
-   "items": [
-    {
-     "title": "6.2.4",
-     "date": "2026-12-14T17:49:44.000Z",
-     "url": "https://store.steampowered.com/news/app/1009850/view/735938557586179847",
-     "bonus": false
-    }
-   ]
+   "items": []
   },
   {
    "game": "Oxygen Not Included",
@@ -3167,24 +3101,6 @@
      "title": "Palworld Nominated for Two Steam Awards! Cast Your Votes!",
      "date": "2026-12-17T18:00:35.000Z",
      "url": "https://store.steampowered.com/news/app/1623730/view/385784326414925913",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "Party Animals",
-   "appid": 1260320,
-   "items": [
-    {
-     "title": "Ver 1.18 Updates (2026/12/24, Patch 1.18.1.0)",
-     "date": "2026-12-25T08:51:47.000Z",
-     "url": "https://store.steampowered.com/news/app/1260320/view/762960796751759747",
-     "bonus": false
-    },
-    {
-     "title": "Patch Notes 1.18.0.0",
-     "date": "2026-12-23T05:34:24.000Z",
-     "url": "https://store.steampowered.com/news/app/1260320/view/762960796751757813",
      "bonus": false
     }
    ]
@@ -3339,12 +3255,6 @@
      "date": "2026-12-18T18:04:37.000Z",
      "url": "https://store.steampowered.com/news/app/108600/view/762960796751757924",
      "bonus": false
-    },
-    {
-     "title": "Build 42.23 Released",
-     "date": "2026-12-14T14:41:53.000Z",
-     "url": "https://store.steampowered.com/news/app/108600/view/711168758665709393",
-     "bonus": false
     }
    ]
   },
@@ -3374,12 +3284,6 @@
      "title": "500,000 copies sold!!",
      "date": "2026-12-17T14:31:52.000Z",
      "url": "https://store.steampowered.com/news/app/1799840/view/687525406740316366",
-     "bonus": false
-    },
-    {
-     "title": "Queen's Domain version 1.01.08 patch",
-     "date": "2026-12-14T19:40:38.000Z",
-     "url": "https://store.steampowered.com/news/app/1799840/view/698783859690440601",
      "bonus": false
     }
    ]
@@ -3414,9 +3318,26 @@
    "items": []
   },
   {
+   "game": "Red Dead Redemption",
+   "appid": 2668510,
+   "items": []
+  },
+  {
    "game": "Red Dead Redemption 2",
    "appid": 1174180,
    "items": []
+  },
+  {
+   "game": "REMATCH",
+   "appid": 2138720,
+   "items": [
+    {
+     "title": "'Tis The Season: Your Free Gift Is Waiting 🎁",
+     "date": "2026-12-24T14:00:34.000Z",
+     "url": "https://store.steampowered.com/news/app/2138720/view/692028372031635543",
+     "bonus": false
+    }
+   ]
   },
   {
    "game": "REMNANT II",
@@ -3478,6 +3399,30 @@
    ]
   },
   {
+   "game": "ReStory: Chill Electronics Repairs",
+   "appid": 3812600,
+   "items": [
+    {
+     "title": "Festive Vibes Arrive In ReStory!❄️Holiday Update Out Now!",
+     "date": "2026-12-23T16:47:09.000Z",
+     "url": "https://store.steampowered.com/news/app/3812600/view/394791526213880125",
+     "bonus": false
+    },
+    {
+     "title": "ReStory is OUT NOW on mobile! 🔧📱",
+     "date": "2026-12-21T15:16:30.000Z",
+     "url": "https://store.steampowered.com/news/app/3812600/view/394791526213878413",
+     "bonus": false
+    },
+    {
+     "title": "Patch 1.0.046 | Cross Saves, Upcoming Mobile Release and Winter Holidays!",
+     "date": "2026-12-16T16:50:56.000Z",
+     "url": "https://store.steampowered.com/news/app/3812600/view/692028372031638150",
+     "bonus": false
+    }
+   ]
+  },
+  {
    "game": "Revolution Idle",
    "appid": 2763740,
    "items": [
@@ -3495,11 +3440,6 @@
    "items": []
   },
   {
-   "game": "Rise of the Tomb Raider",
-   "appid": 391220,
-   "items": []
-  },
-  {
    "game": "Risk of Rain 2",
    "appid": 632360,
    "items": [
@@ -3507,6 +3447,18 @@
      "title": "RISK OF RAIN WINTER SALE",
      "date": "2026-12-17T19:07:14.000Z",
      "url": "https://store.steampowered.com/news/app/632360/view/448834719639929211",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "RISK: Global Domination",
+   "appid": 1128810,
+   "items": [
+    {
+     "title": "RISK WINTER SALE",
+     "date": "2026-12-17T18:01:31.000Z",
+     "url": "https://store.steampowered.com/news/app/1128810/view/561424071056689195",
      "bonus": false
     }
    ]
@@ -3669,12 +3621,6 @@
      "date": "2026-12-20T20:03:04.000Z",
      "url": "https://store.steampowered.com/news/app/700330/view/685272339021039234",
      "bonus": false
-    },
-    {
-     "title": "Megapatch III Public Beta Now Available",
-     "date": "2026-12-13T20:05:44.000Z",
-     "url": "https://store.steampowered.com/news/app/700330/view/678517573151622875",
-     "bonus": false
     }
    ]
   },
@@ -3703,12 +3649,6 @@
      "title": "Sea of Thieves Release Notes – Hotfix 3.10.0.1",
      "date": "2026-12-17T13:23:48.000Z",
      "url": "https://store.steampowered.com/news/app/1172620/view/719050604122472971",
-     "bonus": false
-    },
-    {
-     "title": "Stride into the Spotlight in Sea of Thieves Season 22",
-     "date": "2026-12-14T12:20:07.000Z",
-     "url": "https://store.steampowered.com/news/app/1172620/view/668384473988990809",
      "bonus": false
     }
    ]
@@ -3906,26 +3846,13 @@
    ]
   },
   {
-   "game": "SpeedRunners 2: King of Speed",
-   "appid": 3183760,
-   "items": [
-    {
-     "title": "Happy Holidays from the SpeedRunners 2 Team!",
-     "date": "2026-12-25T16:00:55.000Z",
-     "url": "https://store.steampowered.com/news/app/3183760/view/562550611789219832",
-     "bonus": false
-    },
-    {
-     "title": "Patch 1.10: 0 Input Delay Mode, Balancing",
-     "date": "2026-12-14T16:01:47.000Z",
-     "url": "https://store.steampowered.com/news/app/3183760/view/694278903563291541",
-     "bonus": false
-    }
-   ]
-  },
-  {
    "game": "Split Fiction",
    "appid": 2001120,
+   "items": []
+  },
+  {
+   "game": "Spyro Reignited Trilogy",
+   "appid": 996580,
    "items": []
   },
   {
@@ -3989,6 +3916,11 @@
    ]
   },
   {
+   "game": "STAR WARS Battlefront II",
+   "appid": 1237950,
+   "items": []
+  },
+  {
    "game": "STAR WARS Zero Company",
    "appid": 2075800,
    "items": [
@@ -4005,12 +3937,6 @@
    "appid": 1286830,
    "items": [
     {
-     "title": "Game Update 8.0 \"Masters of the Force\" Patch Notes",
-     "date": "2026-12-14T21:01:18.000Z",
-     "url": "https://store.steampowered.com/news/app/1286830/view/737064457493022665",
-     "bonus": true
-    },
-    {
      "title": "A Letter from Keith Kanneg, celebrating SWTOR’s 15th Anniverary",
      "date": "2026-12-20T16:58:59.000Z",
      "url": "https://store.steampowered.com/news/app/1286830/view/448834719639930022",
@@ -4020,6 +3946,12 @@
      "title": "Game Update 8.0a Patch Notes",
      "date": "2026-12-17T18:37:59.000Z",
      "url": "https://store.steampowered.com/news/app/1286830/view/448834719639929228",
+     "bonus": false
+    },
+    {
+     "title": "The Best Dressed Contest Winners of 2026!",
+     "date": "2026-12-17T14:23:17.000Z",
+     "url": "https://store.steampowered.com/news/app/1286830/view/448834719639929157",
      "bonus": false
     }
    ]
@@ -4032,11 +3964,6 @@
   {
    "game": "Starfield",
    "appid": 1716740,
-   "items": []
-  },
-  {
-   "game": "Stellar Blade",
-   "appid": 3489700,
    "items": []
   },
   {
@@ -4064,6 +3991,18 @@
    ]
   },
   {
+   "game": "Stronghold Crusader: Definitive Edition",
+   "appid": 3024040,
+   "items": [
+    {
+     "title": "9 Big Upgrades Coming to Stronghold 4 | End of Year 2026 Update",
+     "date": "2026-12-18T16:33:10.000Z",
+     "url": "https://store.steampowered.com/news/app/3024040/view/756205396310360643",
+     "bonus": false
+    }
+   ]
+  },
+  {
    "game": "Subnautica",
    "appid": 264710,
    "items": []
@@ -4083,14 +4022,7 @@
   {
    "game": "Summoners War",
    "appid": 2426960,
-   "items": [
-    {
-     "title": "v9.4.3 Update Notice (Modified)",
-     "date": "2026-12-14T06:40:43.000Z",
-     "url": "https://store.steampowered.com/news/app/2426960/view/688650672310061040",
-     "bonus": false
-    }
-   ]
+   "items": []
   },
   {
    "game": "Supermarket Simulator",
@@ -4117,30 +4049,6 @@
    ]
   },
   {
-   "game": "Survival Log",
-   "appid": 4164790,
-   "items": [
-    {
-     "title": "[Update Announcement] 12/24 Update",
-     "date": "2026-12-24T12:39:27.000Z",
-     "url": "https://store.steampowered.com/news/app/4164790/view/761834895844575386",
-     "bonus": false
-    },
-    {
-     "title": "[Update Announcement] 12/22 Update",
-     "date": "2026-12-22T12:03:33.000Z",
-     "url": "https://store.steampowered.com/news/app/4164790/view/761834895844574871",
-     "bonus": false
-    },
-    {
-     "title": "[Update Announcement] 12/21 Update",
-     "date": "2026-12-21T10:47:12.000Z",
-     "url": "https://store.steampowered.com/news/app/4164790/view/761834895844574493",
-     "bonus": false
-    }
-   ]
-  },
-  {
    "game": "Tabletop Simulator",
    "appid": 286160,
    "items": [
@@ -4160,6 +4068,42 @@
      "title": "Tabletop Simulator 2.0 Overhaul",
      "date": "2026-12-14T23:49:39.000Z",
      "url": "https://store.steampowered.com/news/app/286160/view/683021172777944822",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Tainted Grail: The Fall of Avalon",
+   "appid": 1466060,
+   "items": [
+    {
+     "title": "Tainted Grail: A King Foretold – Official Announcement (+ Free DLC!)",
+     "date": "2026-12-15T16:01:39.000Z",
+     "url": "https://store.steampowered.com/news/app/1466060/view/699909759597281887",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Tap Ninja - Idle game",
+   "appid": 1891700,
+   "items": [
+    {
+     "title": "Tap Ninja v8.0.3 is live!",
+     "date": "2026-12-25T23:07:26.000Z",
+     "url": "https://store.steampowered.com/news/app/1891700/view/240543238432230383",
+     "bonus": false
+    },
+    {
+     "title": "Tap Ninja v8.0.2 is live!",
+     "date": "2026-12-20T23:47:10.000Z",
+     "url": "https://store.steampowered.com/news/app/1891700/view/240543238432228632",
+     "bonus": false
+    },
+    {
+     "title": "Tap Ninja v8.0.1 is live!",
+     "date": "2026-12-19T16:51:16.000Z",
+     "url": "https://store.steampowered.com/news/app/1891700/view/240543238432228128",
      "bonus": false
     }
    ]
@@ -4268,15 +4212,21 @@
    "appid": 1467450,
    "items": [
     {
-     "title": "Hotfix 2.0.1",
-     "date": "2026-12-22T00:02:09.000Z",
-     "url": "https://store.steampowered.com/news/app/1467450/view/777597495540713158",
+     "title": "Patch 2.0.3",
+     "date": "2026-12-28T19:18:19.000Z",
+     "url": "https://store.steampowered.com/news/app/1467450/view/777597495540714599",
      "bonus": false
     },
     {
-     "title": "The Chronicles of Myrtana: Archolos – Update 2.0",
-     "date": "2026-12-21T14:10:28.000Z",
-     "url": "https://store.steampowered.com/news/app/1467450/view/777597495540712995",
+     "title": "Patch 2.0.2",
+     "date": "2026-12-27T22:30:41.000Z",
+     "url": "https://store.steampowered.com/news/app/1467450/view/777597495540714416",
+     "bonus": false
+    },
+    {
+     "title": "Hotfix 2.0.1",
+     "date": "2026-12-22T00:02:09.000Z",
+     "url": "https://store.steampowered.com/news/app/1467450/view/777597495540713158",
      "bonus": false
     }
    ]
@@ -4330,30 +4280,6 @@
      "title": "Hotfix 12.7.1",
      "date": "2026-12-16T08:59:21.000Z",
      "url": "https://store.steampowered.com/news/app/2073850/view/684147707010351330",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "The First Descendant",
-   "appid": 2074920,
-   "items": [
-    {
-     "title": "17/12 (Thu) – 22/12 (Tue) Results of the Crackdown on Abusive Users",
-     "date": "2026-12-23T05:00:08.000Z",
-     "url": "https://store.steampowered.com/news/app/2074920/view/234913738898016234",
-     "bonus": false
-    },
-    {
-     "title": "(In-game) 12.24 (Thu) Event Info",
-     "date": "2026-12-22T07:00:01.000Z",
-     "url": "https://store.steampowered.com/news/app/2074920/view/234913738898015912",
-     "bonus": false
-    },
-    {
-     "title": "11/12 (Fri) – 17/12 (Thu) Results of the Crackdown on Abusive Users",
-     "date": "2026-12-18T05:00:27.000Z",
-     "url": "https://store.steampowered.com/news/app/2074920/view/234913738898014735",
      "bonus": false
     }
    ]
@@ -4426,11 +4352,29 @@
      "date": "2026-12-16T20:53:12.000Z",
      "url": "https://store.steampowered.com/news/app/305620/view/711169304784011837",
      "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "The Long Drive",
+   "appid": 1017180,
+   "items": [
+    {
+     "title": "December 27 - Slepless Update",
+     "date": "2026-12-27T13:10:45.000Z",
+     "url": "https://store.steampowered.com/news/app/1017180/view/385784326414928761",
+     "bonus": false
     },
     {
-     "title": "Global Event! First BLACKFROST Gameplay Reveal Coming this Week!",
-     "date": "2026-12-14T21:08:40.000Z",
-     "url": "https://store.steampowered.com/news/app/305620/view/676265773337937997",
+     "title": "December 26. Update",
+     "date": "2026-12-26T11:52:31.000Z",
+     "url": "https://store.steampowered.com/news/app/1017180/view/385784326414928640",
+     "bonus": false
+    },
+    {
+     "title": "New Engine Under The Hood",
+     "date": "2026-12-25T18:28:51.000Z",
+     "url": "https://store.steampowered.com/news/app/1017180/view/385784326414928580",
      "bonus": false
     }
    ]
@@ -4586,18 +4530,6 @@
    ]
   },
   {
-   "game": "Total War: THREE KINGDOMS",
-   "appid": 779340,
-   "items": [
-    {
-     "title": "Winter Sale starts NOW!",
-     "date": "2026-12-18T09:58:52.000Z",
-     "url": "https://store.steampowered.com/news/app/779340/view/592949910321496307",
-     "bonus": false
-    }
-   ]
-  },
-  {
    "game": "Total War: WARHAMMER III",
    "appid": 1142710,
    "items": [
@@ -4640,42 +4572,6 @@
    ]
   },
   {
-   "game": "Two Point Hospital",
-   "appid": 535930,
-   "items": [
-    {
-     "title": "Two Point Winter Sale 🎄",
-     "date": "2026-12-18T09:36:41.000Z",
-     "url": "https://store.steampowered.com/news/app/535930/view/759583093144158746",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "Two Point Museum",
-   "appid": 2185060,
-   "items": [
-    {
-     "title": "Two Point Winter Sale 🎄",
-     "date": "2026-12-18T09:16:36.000Z",
-     "url": "https://store.steampowered.com/news/app/2185060/view/233787838991172055",
-     "bonus": false
-    },
-    {
-     "title": "Explore three new worlds! | Update 13.0",
-     "date": "2026-12-17T11:02:24.000Z",
-     "url": "https://store.steampowered.com/news/app/2185060/view/712294570355853333",
-     "bonus": false
-    },
-    {
-     "title": "Explore Strange Antiquities | Coming soon!",
-     "date": "2026-12-15T15:00:39.000Z",
-     "url": "https://store.steampowered.com/news/app/2185060/view/713419201980664759",
-     "bonus": false
-    }
-   ]
-  },
-  {
    "game": "ULTRAKILL",
    "appid": 1229490,
    "items": []
@@ -4683,7 +4579,14 @@
   {
    "game": "Umamusume: Pretty Derby",
    "appid": 3224770,
-   "items": []
+   "items": [
+    {
+     "title": "New Story Event—Why Your Blossom Blooms Brightest",
+     "date": "2026-12-27T22:00:36.000Z",
+     "url": "https://store.steampowered.com/news/app/3224770/view/616593804975145514",
+     "bonus": false
+    }
+   ]
   },
   {
    "game": "Unnamed Space Idle",
@@ -4812,18 +4715,6 @@
      "title": "Victoria 3 – Dev Diary #199 - Century of Strife Features Overview",
      "date": "2026-12-17T15:00:07.000Z",
      "url": "https://store.steampowered.com/news/app/529340/view/448834719639929125",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "VPet",
-   "appid": 1920960,
-   "items": [
-    {
-     "title": "Travel Pet DLC Is Now in Early Access! Here's What's Next for VPet",
-     "date": "2026-12-24T21:57:23.000Z",
-     "url": "https://store.steampowered.com/news/app/1920960/view/374525325788319813",
      "bonus": false
     }
    ]
@@ -5024,6 +4915,30 @@
    ]
   },
   {
+   "game": "Windrose",
+   "appid": 3041230,
+   "items": [
+    {
+     "title": "Voyage to Ashlands: How the New Biome Is Taking Shape",
+     "date": "2026-12-23T13:55:20.000Z",
+     "url": "https://store.steampowered.com/news/app/3041230/view/476982216526661206",
+     "bonus": false
+    }
+   ]
+  },
+  {
+   "game": "Witchfire",
+   "appid": 3156770,
+   "items": [
+    {
+     "title": "The Final Stretch - Story and Your Save Games",
+     "date": "2026-12-16T22:06:05.000Z",
+     "url": "https://store.steampowered.com/news/app/3156770/view/684147707010351681",
+     "bonus": false
+    }
+   ]
+  },
+  {
    "game": "Workers & Resources: Soviet Republic",
    "appid": 784150,
    "items": [
@@ -5044,12 +4959,6 @@
      "date": "2026-12-16T10:00:21.000Z",
      "url": "https://store.steampowered.com/news/app/1407200/view/687522235410284600",
      "bonus": false
-    },
-    {
-     "title": "Battle Pass: Christmas Conspiracy",
-     "date": "2026-12-14T14:46:39.000Z",
-     "url": "https://store.steampowered.com/news/app/1407200/view/694278903563289747",
-     "bonus": false
     }
    ]
   },
@@ -5057,6 +4966,12 @@
    "game": "World of Tanks Blitz",
    "appid": 444200,
    "items": [
+    {
+     "title": "Backroom Stock: Winter Dispatch Event in WoT Blitz",
+     "date": "2026-12-28T09:29:46.000Z",
+     "url": "https://store.steampowered.com/news/app/444200/view/268690734545111319",
+     "bonus": false
+    },
     {
      "title": "Perimeter Alert Event in World of Tanks Blitz",
      "date": "2026-12-25T13:00:43.000Z",
@@ -5067,12 +4982,6 @@
      "title": "Your Gift from Steve Buscemi!",
      "date": "2026-12-18T13:48:24.000Z",
      "url": "https://store.steampowered.com/news/app/444200/view/268690734545109451",
-     "bonus": false
-    },
-    {
-     "title": "World of Tanks Blitz Winter Sale",
-     "date": "2026-12-17T18:02:01.000Z",
-     "url": "https://store.steampowered.com/news/app/444200/view/686398872497424610",
      "bonus": false
     }
    ]
@@ -5138,24 +5047,6 @@
    ]
   },
   {
-   "game": "Yakuza Kiwami",
-   "appid": 3717330,
-   "items": [
-    {
-     "title": "Listen to the STRANGER THAN HEAVEN Theme Song NOW",
-     "date": "2026-12-19T02:22:53.000Z",
-     "url": "https://store.steampowered.com/news/app/3717330/view/296838234821886561",
-     "bonus": false
-    },
-    {
-     "title": "Save Up to 90% off on Like a Dragon & Yakuza Titles During the SEGA Winter Sale",
-     "date": "2026-12-18T21:25:17.000Z",
-     "url": "https://store.steampowered.com/news/app/3717330/view/296838234821886510",
-     "bonus": false
-    }
-   ]
-  },
-  {
    "game": "YoloMouse - Cursor Changer",
    "appid": 1283970,
    "items": [
@@ -5176,76 +5067,6 @@
   {
    "game": "Yu-Gi-Oh! Master Duel",
    "appid": 1449850,
-   "items": []
-  },
-  {
-   "game": "ZERO Sievert",
-   "appid": 1782120,
-   "items": [
-    {
-     "title": "ZERO Sievert 1.5.2 hotfix: save stuttering",
-     "date": "2026-12-24T16:26:52.000Z",
-     "url": "https://store.steampowered.com/news/app/1782120/view/732561499267008827",
-     "bonus": false
-    },
-    {
-     "title": "ZERO Sievert 1.5.2 patch #2",
-     "date": "2026-12-23T16:09:22.000Z",
-     "url": "https://store.steampowered.com/news/app/1782120/view/732561499267008570",
-     "bonus": false
-    },
-    {
-     "title": "ZERO Sievert 1.5.2",
-     "date": "2026-12-21T19:38:05.000Z",
-     "url": "https://store.steampowered.com/news/app/1782120/view/732561499267006820",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "ウマ娘 プリティーダービー",
-   "appid": 3564400,
-   "items": []
-  },
-  {
-   "game": "流亡黯道2",
-   "appid": 3260140,
-   "items": [
-    {
-     "title": "佳節愉快！免費領取一個瓦爾克拉斯征服者神秘寶箱",
-     "date": "2026-12-25T00:00:05.000Z",
-     "url": "https://store.steampowered.com/news/app/3260140/view/662755701940029453",
-     "bonus": false
-    },
-    {
-     "title": "2026 冬季限定商城物品",
-     "date": "2026-12-24T01:42:05.000Z",
-     "url": "https://store.steampowered.com/news/app/3260140/view/662755701940029655",
-     "bonus": false
-    },
-    {
-     "title": "《流亡黯道2》正式發布 - 當前著手內容",
-     "date": "2026-12-17T23:00:09.000Z",
-     "url": "https://store.steampowered.com/news/app/3260140/view/662755701940027865",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "雀魂麻将(MahjongSoul)",
-   "appid": 1329410,
-   "items": [
-    {
-     "title": "雀魂麻将【圣星巡礼】活动开启",
-     "date": "2026-12-16T08:33:33.000Z",
-     "url": "https://store.steampowered.com/news/app/1329410/view/706665159038339137",
-     "bonus": false
-    }
-   ]
-  },
-  {
-   "game": "鬼谷八荒 Tale of Immortal",
-   "appid": 1468810,
    "items": []
   }
  ],
@@ -5291,12 +5112,12 @@
    "url": "https://store.steampowered.com/news/app/761890/view/716798261583677528"
   },
   {
-   "game": "Arena Breakout: Infinite",
+   "game": "Bongo Waifu",
    "special": true,
-   "bonus": "ABI Winter Festival Event Announcement",
-   "start": "2026-11-26T05:00:00.000Z",
-   "end": "2026-12-28T05:00:00.000Z",
-   "url": "https://store.steampowered.com/news/app/2073620/view/706663802535411760"
+   "bonus": "2026 Christmas Event Kicks Off",
+   "start": "2026-12-21T08:16:00.000Z",
+   "end": "2027-01-05T00:00:00.000Z",
+   "url": "https://store.steampowered.com/news/app/3861430/view/762960796751758659"
   },
   {
    "game": "Borderlands 4",
@@ -5331,22 +5152,6 @@
    "url": "https://store.steampowered.com/news/app/548430/view/392539724814745736"
   },
   {
-   "game": "Dyson Sphere Program",
-   "special": true,
-   "bonus": "The \"Ultimate Planet Makeover\" Event Is Now Live!",
-   "start": "2026-12-07T08:31:00.000Z",
-   "end": "2026-12-31T15:59:00.000Z",
-   "url": "https://store.steampowered.com/news/app/1366540/view/705538537345255482"
-  },
-  {
-   "game": "ELDEN RING",
-   "special": true,
-   "bonus": "ELDEN RING - Community Quests",
-   "start": "2026-09-02T14:10:00.000Z",
-   "end": "2026-12-28T11:00:00.000Z",
-   "url": "https://store.steampowered.com/news/app/1245620/view/680760490643685469"
-  },
-  {
    "game": "Enlisted",
    "special": true,
    "bonus": "Operation \"Winter Saga\"",
@@ -5361,14 +5166,6 @@
    "start": "2026-12-23T06:00:00.000Z",
    "end": "2027-02-18T01:59:00.000Z",
    "url": "https://store.steampowered.com/news/app/1049590/view/448834719639930614"
-  },
-  {
-   "game": "Eternal Return",
-   "special": true,
-   "bonus": "Holiday Special Login Event!",
-   "start": "2026-12-24T09:00:00.000Z",
-   "end": "2026-12-27T19:59:00.000Z",
-   "url": "https://store.steampowered.com/news/app/1049590/view/448834719639931012"
   },
   {
    "game": "EVE Online",
@@ -5483,6 +5280,30 @@
    "url": "https://store.steampowered.com/news/app/271590/view/685272339021038545"
   },
   {
+   "game": "Isekai: Waifu Overlord",
+   "special": true,
+   "bonus": "Battle Pass \"Cleaver & Blush\" in Isekai Waifu Overlord with a Fierce Cook!",
+   "start": "2026-12-07T01:10:00.000Z",
+   "end": "2027-01-03T15:30:00.000Z",
+   "url": "https://store.steampowered.com/news/app/3850550/view/679642839486825471"
+  },
+  {
+   "game": "Isekai: Waifu Overlord",
+   "special": true,
+   "bonus": "PvE Event: Mary Hell, the Joy Stealer, Is Now in the Game! 🎄😈",
+   "start": "2026-12-17T15:00:00.000Z",
+   "end": "2027-01-04T15:00:00.000Z",
+   "url": "https://store.steampowered.com/news/app/3850550/view/617719704881987658"
+  },
+  {
+   "game": "Isekai: Waifu Overlord",
+   "special": true,
+   "bonus": "Meet Polly - The Gift Workshop Owner! 🎁🎄",
+   "start": "2026-12-24T15:00:00.000Z",
+   "end": "2027-01-13T15:00:00.000Z",
+   "url": "https://store.steampowered.com/news/app/3850550/view/617719704881989897"
+  },
+  {
    "game": "Limbus Company",
    "special": true,
    "bonus": "2026.12.24 (KST) New Identity, E.G.O Preview",
@@ -5539,6 +5360,14 @@
    "url": "https://store.steampowered.com/news/app/216150/view/381280725229371812"
   },
   {
+   "game": "MARVEL SNAP",
+   "special": true,
+   "bonus": "New Season: Doomsday: Unleashed",
+   "start": "2026-12-01T18:32:00.000Z",
+   "end": "2027-01-05T20:00:00.000Z",
+   "url": "https://store.steampowered.com/news/app/1997040/view/669509105613802485"
+  },
+  {
    "game": "No Rest for the Wicked",
    "special": true,
    "bonus": "Class Synergies | Community Contest | No Rest for the Wicked",
@@ -5593,6 +5422,14 @@
    "start": "2026-11-26T14:00:00.000Z",
    "end": "2027-01-06T07:00:00.000Z",
    "url": "https://store.steampowered.com/news/app/2221490/view/710041502255939638"
+  },
+  {
+   "game": "Umamusume: Pretty Derby",
+   "special": true,
+   "bonus": "New Story Event—Why Your Blossom Blooms Brightest",
+   "start": "2026-12-27T22:00:00.000Z",
+   "end": "2027-01-08T21:59:00.000Z",
+   "url": "https://store.steampowered.com/news/app/3224770/view/616593804975145514"
   },
   {
    "game": "VRChat",
@@ -5691,6 +5528,14 @@
    "url": "https://store.steampowered.com/news/app/444200/view/268690734545111113"
   },
   {
+   "game": "World of Tanks Blitz",
+   "special": true,
+   "bonus": "Backroom Stock: Winter Dispatch Event in WoT Blitz",
+   "start": "2026-12-28T09:29:00.000Z",
+   "end": "2027-01-09T06:00:00.000Z",
+   "url": "https://store.steampowered.com/news/app/444200/view/268690734545111319"
+  },
+  {
    "game": "World of Warships",
    "special": true,
    "bonus": "Secret Santa is back!",
@@ -5729,14 +5574,6 @@
    "start": "2026-12-04T07:45:00.000Z",
    "end": "2027-02-04T04:00:00.000Z",
    "url": "https://store.steampowered.com/news/app/1449850/view/701034303005395544"
-  },
-  {
-   "game": "雀魂麻将(MahjongSoul)",
-   "special": true,
-   "bonus": "雀魂麻将【圣星巡礼】活动开启",
-   "start": "2026-12-16T08:33:00.000Z",
-   "end": "2027-01-12T20:59:00.000Z",
-   "url": "https://store.steampowered.com/news/app/1329410/view/706665159038339137"
   }
  ]
 }
